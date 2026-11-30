@@ -1,0 +1,51 @@
+{
+  "status": "review_preview_only_not_installed_as_main",
+  "additionalGenerationCredits": 0,
+  "source": "Existing full-frame v2 film and its original Reframe scene outputs; the failed Seedance repair is not used.",
+  "output": {
+    "file": "clinic-hero-mobile-stable-cut-20261130-preview.mp4",
+    "bytes": 4912702,
+    "sha256": "4fbcf87e02703d7734234e21e1ecd1b71165d6a115c92ab938f9f6d3716eeb13",
+    "width": 720,
+    "height": 1280,
+    "durationSeconds": 22,
+    "frames": 528,
+    "frameRate": 24,
+    "codec": "h264",
+    "pixelFormat": "yuv420p",
+    "faststart": true,
+    "decodeErrors": 0
+  },
+  "selection": [
+    {
+      "source": "clinic-hero-mobile-higgsfield-20261130-v2.mp4",
+      "frames": "0..239",
+      "seconds": 10
+    },
+    {
+      "source": "scene3.mp4",
+      "frames": "0..95",
+      "seconds": 4
+    },
+    {
+      "source": "scene4.mp4",
+      "frames": "49..120",
+      "seconds": 3
+    },
+    {
+      "source": "scene5.mp4",
+      "frames": "0..119",
+      "seconds": 5
+    }
+  ],
+  "changes": {
+    "cropping": false,
+    "zooming": false,
+    "letterboxing": false,
+    "retiming": false,
+    "newGeneration": false,
+    "editorialCuts": true
+  },
+  "quality": "Selected doctor ranges reviewed at every decoded frame for legs/chair plus quarter-second full-frame contacts. No instant room/chair/leg replacement inside selected ranges. Existing generated lower bodies remain, so this is not represented as all-real footage.",
+  "needsUserReview": "Shortened from30seconds to22seconds to remove unstable parts; do not replace the main film without user accepting this edit."
+}
