@@ -1,0 +1,15 @@
+{
+  "source": "../jurye-video/병원소개_통합_30초_로고수정완료.mp4",
+  "sourceSha256": "93177979c506f5cc78f4aaba2ca6dd2a4ea6b66abf856cb9cfa56def08f5cba7",
+  "primary": "dist/assets/clinic-hero-20261130.mp4",
+  "primaryHandling": "Unmodified copy of the user-provided final video, identical SHA256. H.264 High Level 4.0, yuv420p, faststart (moov before mdat), no audio.",
+  "fallback": "dist/assets/clinic-hero-20261130.webm",
+  "fallbackHandling": "VP9 Profile 0, yuv420p, no audio. Same 720 frames and duration as the supplied video. Full-sequence SSIM against source: 0.989422.",
+  "poster": "dist/assets/clinic-hero-poster-20261130.jpg",
+  "durationSeconds": 30,
+  "width": 1920,
+  "height": 1080,
+  "framesPerSecond": 24,
+  "integration": "Homepage video source, WebM playback fallback, video poster, and both hero CSS background references updated together. Existing layout and playback controls preserved.",
+  "verification": "Local Chrome desktop (1440px) and mobile (393px): muted inline autoplay, 30-second duration, repeat playback, matching poster and no JavaScript errors. WebM playback also verified."
+}
