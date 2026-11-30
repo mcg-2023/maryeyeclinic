@@ -120,7 +120,7 @@ body.subpage{--sub-visual-bg:#f3eee6}
 /* Playback recovery remains available when a browser blocks autoplay. */
 .hero-video.video-needs-play .hero-video-toolbar [data-video-play]{display:flex!important}
 .hero-video.video-needs-play .hero-video-toolbar button{background:#392b20dd;border-color:#d8c29c}
-.hero.hero-video .hero-visual{background-image:url('assets/clinic-hero-poster-v3.jpg')}
+.hero.hero-video .hero-visual{background-image:url('assets/clinic-hero-poster-20261130.jpg')}
 
 @media(max-width:1100px){
  .sub-visual-title{gap:35px}
