@@ -1,9 +1,9 @@
 /* Keep the portrait film and its copy together inside the opening view. */
 @media(max-width:700px) and (orientation:portrait){
  body .hero.hero-video{--portrait-film-height:calc(100svh - 72px);display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;height:var(--portrait-film-height);min-height:0;max-height:none;padding:0;background:#281e17;color:#fff}
- body .hero.hero-video .hero-visual{position:absolute;inset:0 0 auto;width:100%;height:var(--portrait-film-height);min-height:0;max-height:none;margin:0;border-radius:0;overflow:hidden;background-image:url('assets/clinic-hero-mobile-poster-20261130-v1.jpg');background-size:cover;background-position:center top}
+ body .hero.hero-video .hero-visual{position:absolute;inset:0 0 auto;width:100%;height:var(--portrait-film-height);min-height:0;max-height:none;margin:0;border-radius:0;overflow:hidden;background-image:url('assets/clinic-hero-mobile-higgsfield-poster-20261130-v2.jpg');background-size:cover;background-position:center center}
  body .hero.hero-video .hero-visual::after{display:none}
- body .hero.hero-video video{width:100%;height:100%;object-fit:cover;object-position:center top}
+ body .hero.hero-video video{width:100%;height:100%;object-fit:cover;object-position:center center}
  body .hero.hero-video video:not([src]){visibility:hidden}
  body .hero.hero-video::after{display:block;background:linear-gradient(0deg,#20160fd9 0%,#20160f9c 24%,#20160f30 52%,transparent 74%);pointer-events:none}
  body .hero.hero-video .hero-copy{position:absolute;left:clamp(20px,6vw,36px);right:clamp(20px,6vw,36px);bottom:clamp(80px,10svh,100px);width:auto;max-width:420px;translate:none;margin:0;text-shadow:0 2px 16px #120c0780;z-index:1}
