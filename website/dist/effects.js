@@ -140,7 +140,7 @@
   const portrait=matchMedia('(max-width:700px) and (orientation:portrait)'),visual=hero.querySelector('.hero-visual');
   const groups={
    landscape:{poster:video.dataset.desktopPoster||'assets/clinic-hero-poster-20261130.jpg',sources:[[video.dataset.desktopMp4||'assets/clinic-hero-20261130.mp4','video/mp4'],[video.dataset.desktopWebm||'assets/clinic-hero-20261130.webm','video/webm']]},
-   portrait:{poster:video.dataset.mobilePoster||'assets/clinic-hero-mobile-higgsfield-poster-20261130-v2.jpg',sources:[[video.dataset.mobileMp4||'assets/clinic-hero-mobile-higgsfield-20261130-v2.mp4','video/mp4'],[video.dataset.mobileWebm||'assets/clinic-hero-mobile-higgsfield-20261130-v2.webm','video/webm']]}
+   portrait:{poster:video.dataset.mobilePoster||'assets/clinic-hero-mobile-originalfit-poster-20261130-v3.jpg',sources:[[video.dataset.mobileMp4||'assets/clinic-hero-mobile-originalfit-20261130-v3.mp4','video/mp4'],[video.dataset.mobileWebm||'assets/clinic-hero-mobile-originalfit-20261130-v3.webm','video/webm']]}
   };
   let userPaused=false,visible=true,manualPlayback=false,suspended=false,metadataReady=false;
   let layout='',candidates=[],candidate=0,revision=0,expectedSource='',resumeAt=0,playPending=0,watchdog=null,sourceCleanup=null;

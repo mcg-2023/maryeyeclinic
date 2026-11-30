@@ -1,0 +1,113 @@
+{
+  "source": "jurye-video/병원소개_통합_30초_로고수정완료.mp4",
+  "sourceSHA256": "93177979c506f5cc78f4aaba2ca6dd2a4ea6b66abf856cb9cfa56def08f5cba7",
+  "mode": "Non-generative portrait fitting from the unchanged original PC film.",
+  "additionalCreditsSpent": 0,
+  "portraitMediaQuery": "(max-width:700px) and (orientation:portrait)",
+  "content": {
+    "sourceFramePreserved": "All original horizontal frame content remains in the visible video band.",
+    "sourceFrameTransform": {
+      "width": 672,
+      "height": 378,
+      "x": 24,
+      "y": 180,
+      "aspectRatio": "16:9",
+      "cropping": false,
+      "stretching": false
+    },
+    "time": "Original30seconds,24fps,720frames with no cuts removed, retiming, motion interpolation or scene regeneration.",
+    "generatedBodyOrBackground": false,
+    "canvas": {
+      "width": 720,
+      "height": 1280,
+      "background": "One fixed procedural brand gradient throughout all30seconds.",
+      "stops": [
+        "#7d6c57",
+        "#574333",
+        "#3e2f23"
+      ]
+    }
+  },
+  "output": {
+    "width": 720,
+    "height": 1280,
+    "durationSeconds": 30,
+    "framesPerSecond": 24,
+    "frameCount": 720,
+    "assets": [
+      {
+        "file": "clinic-hero-mobile-originalfit-20261130-v3.mp4",
+        "bytes": 2490180,
+        "sha256": "8ea3a205c6e28d35ef8fce86e0ab7115ac49ded44c48cba452f3ac6487c162de",
+        "width": 720,
+        "height": 1280,
+        "duration": 30,
+        "frames": 720,
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "ssimAgainstOriginalFullFrame": 0.990764,
+        "decodeErrors": 0
+      },
+      {
+        "file": "clinic-hero-mobile-originalfit-20261130-v3.webm",
+        "bytes": 2034043,
+        "sha256": "c67f4aeb62f2d490f9e42e29bd812f6bbcb7f5e9091284baa6f3e8261cb7732c",
+        "width": 720,
+        "height": 1280,
+        "duration": 30,
+        "frames": 720,
+        "codec": "vp9",
+        "profile": "Profile 0",
+        "pixelFormat": "yuv420p",
+        "ssimAgainstOriginalFullFrame": 0.989736,
+        "decodeErrors": 0
+      },
+      {
+        "file": "clinic-hero-mobile-originalfit-poster-20261130-v3.jpg",
+        "bytes": 42040,
+        "sha256": "e28e780584ec7d6a3b5f79714556b16314acacda0d466299f2e9edbf8915b735"
+      }
+    ]
+  },
+  "encoding": {
+    "mp4": "H.264 Main Level3.1,CRF20,yuv420p,faststart",
+    "webm": "VP9 CRF26,yuv420p",
+    "audio": "None, matching original"
+  },
+  "verification": {
+    "decodeErrors": 0,
+    "comparison": "All720 output footage frames compared against the complete original frame downscaled to672x378. Frame indexes were aligned to1/24timebase to avoid WebM millisecond timestamp quantization affecting SSIM.",
+    "ssim": [
+      {
+        "format": "h264",
+        "value": 0.990764
+      },
+      {
+        "format": "vp9",
+        "value": 0.989736
+      }
+    ],
+    "desktopOriginalSHA256": "93177979c506f5cc78f4aaba2ca6dd2a4ea6b66abf856cb9cfa56def08f5cba7",
+    "desktopOriginalUnchanged": true,
+    "faststartAtoms": [
+      {
+        "type": "ftyp",
+        "offset": 0
+      },
+      {
+        "type": "moov",
+        "offset": 32
+      },
+      {
+        "type": "free",
+        "offset": 9458
+      },
+      {
+        "type": "mdat",
+        "offset": 9466
+      }
+    ]
+  },
+  "presentation": "Existing mobile hero height and overlay copy retained. Static padding fills the portrait canvas; the original filmed content stays in the upper part, clear of the copy. PC footage is unchanged."
+}
