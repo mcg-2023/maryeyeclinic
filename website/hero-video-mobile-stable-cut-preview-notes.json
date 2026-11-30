@@ -1,31 +1,39 @@
 {
-  "status": "review_preview_only_not_installed_as_main",
+  "status": "installed_as_mobile_main_after_user_review_and_requested_revisions",
+  "revision": 2,
   "additionalGenerationCredits": 0,
-  "source": "Existing full-frame v2 film and its original Reframe scene outputs; the failed Seedance repair is not used.",
   "output": {
-    "file": "clinic-hero-mobile-stable-cut-20261130-preview.mp4",
-    "bytes": 4912702,
-    "sha256": "4fbcf87e02703d7734234e21e1ecd1b71165d6a115c92ab938f9f6d3716eeb13",
+    "file": "clinic-hero-mobile-stable-cut-20261130-v2.mp4",
+    "bytes": 4991437,
+    "sha256": "52f10bddfc2f9210329f7e0da04faec3c466735aaf8e140d4e6f08fc650b0d46",
     "width": 720,
     "height": 1280,
-    "durationSeconds": 22,
-    "frames": 528,
+    "durationSeconds": 21.791667,
+    "frames": 523,
     "frameRate": 24,
     "codec": "h264",
     "pixelFormat": "yuv420p",
     "faststart": true,
-    "decodeErrors": 0
+    "decodeErrors": 0,
+    "webm": "clinic-hero-mobile-stable-cut-20261130-v2.webm",
+    "poster": "clinic-hero-mobile-stable-cut-poster-20261130-v2.jpg"
+  },
+  "changesSincePreviousPreview": {
+    "firstScene": "Removed frames0..28 before the abrupt ceiling/floor change at frame29. Retained frame29..119 at original speed.",
+    "lee": "Extended from96frames(4seconds) to120frames(5seconds); excluded scene3 frame120 where the room changes.",
+    "framing": "Same720x1280canvas, subject scale and framing. No additional crop, zoom, letterbox, freeze, generation or retiming.",
+    "otherScenes": "Unchanged from prior preview."
   },
   "selection": [
     {
       "source": "clinic-hero-mobile-higgsfield-20261130-v2.mp4",
-      "frames": "0..239",
-      "seconds": 10
+      "frames": "29..239",
+      "seconds": 8.791666666666666
     },
     {
       "source": "scene3.mp4",
-      "frames": "0..95",
-      "seconds": 4
+      "frames": "0..119",
+      "seconds": 5
     },
     {
       "source": "scene4.mp4",
@@ -38,14 +46,6 @@
       "seconds": 5
     }
   ],
-  "changes": {
-    "cropping": false,
-    "zooming": false,
-    "letterboxing": false,
-    "retiming": false,
-    "newGeneration": false,
-    "editorialCuts": true
-  },
-  "quality": "Selected doctor ranges reviewed at every decoded frame for legs/chair plus quarter-second full-frame contacts. No instant room/chair/leg replacement inside selected ranges. Existing generated lower bodies remain, so this is not represented as all-real footage.",
-  "needsUserReview": "Shortened from30seconds to22seconds to remove unstable parts; do not replace the main film without user accepting this edit."
+  "quality": "Source frame boundaries reviewed visually at first-scene frames24..35 and Lee frames94..121. Existing AI-generated regions remain; this edit removes identified abrupt changes and does not regenerate footage.",
+  "userReview": "User reviewed22secondedit andrequested longerLee and repairfirstscenebackgroundjump. Revisedfilm installedas mobilemain;PCoriginal unchanged."
 }
