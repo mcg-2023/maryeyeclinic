@@ -1,0 +1,90 @@
+{
+  "source": "jurye/3명_프로필 (2).png",
+  "sourceSHA256": "644e3ae09c6dd3019ce69d077910dd335e9467b21ed9c9e48173d883f73dd478",
+  "desktop": {
+    "asset": "doctors-group-original-20261130-v1.webp",
+    "width": 2172,
+    "height": 724,
+    "method": "Original user banner, lossless WebP encoding; no generative changes."
+  },
+  "mobile": {
+    "asset": "doctors-group-mobile-20261130-v1.webp",
+    "width": 1440,
+    "height": 1080,
+    "method": "Original portrait pixels placed over a generated expanded background. Uniform1.25scale of original x464..1615 crop; background feather affects only empty margins. No faces or bodies regenerated.",
+    "portraitPixelChecks": [
+      {
+        "box": [
+          290,
+          285,
+          170,
+          210
+        ],
+        "maxChannelDifference": 0
+      },
+      {
+        "box": [
+          640,
+          285,
+          170,
+          210
+        ],
+        "maxChannelDifference": 0
+      },
+      {
+        "box": [
+          1030,
+          285,
+          170,
+          210
+        ],
+        "maxChannelDifference": 0
+      }
+    ]
+  },
+  "imageGeneration": {
+    "mode": "Built-in image_gen; background expansion and three separate cause-card images only. First generated portrait re-composition was discarded to preserve exact source identities.",
+    "backgroundPrompt": "Remove all three people from the supplied banner and extend only its ivory/blush-peach flowing abstract background into4:3. No people,text,logos or new objects.",
+    "causePrompts": [
+      {
+        "asset": "cause-entropion-aging-20261130-v1.webp",
+        "prompt": "An older Korean woman in a three-quarter upper-chest portrait in warm window light; subtle normal lower eyelid skin laxity, no physician or graphic anatomy."
+      },
+      {
+        "asset": "cause-entropion-scar-20261130-v1.webp",
+        "prompt": "A gentle non-graphic educational illustration showing inner-lower-eyelid tissue contraction pulling the margin inward, ivory background, no labels or wounds."
+      },
+      {
+        "asset": "cause-entropion-spasm-20261130-v1.webp",
+        "prompt": "A Korean adult woman gently squeezing her eyes closed to illustrate eye-ring muscle contraction, neutral warm background, no doctor, text or injury."
+      }
+    ]
+  },
+  "outputs": [
+    {
+      "file": "website/dist/assets/doctors-group-original-20261130-v1.webp",
+      "bytes": 1136796,
+      "sha256": "759a989bcfefadea104796f4071ae0f4bbd61ddb70773c3ad37614bfe8fcbeb2"
+    },
+    {
+      "file": "website/dist/assets/doctors-group-mobile-20261130-v1.webp",
+      "bytes": 921152,
+      "sha256": "0ce6ef30a3561d5ae3fe1b520e1e6b8ee16fc8ac8b49001bffe65a88211de09c"
+    },
+    {
+      "file": "website/dist/assets/cause-entropion-aging-20261130-v1.webp",
+      "bytes": 103264,
+      "sha256": "2ab8b6352e3c1c37bac2076e0326857f586f590d479797f95b019aaa5dc0aca5"
+    },
+    {
+      "file": "website/dist/assets/cause-entropion-scar-20261130-v1.webp",
+      "bytes": 90896,
+      "sha256": "a7b47263d1032aff6b4dfc8c0b784dfe1c293666809b23b71df8ec3f49b7c4b6"
+    },
+    {
+      "file": "website/dist/assets/cause-entropion-spasm-20261130-v1.webp",
+      "bytes": 82026,
+      "sha256": "e1f04feb8e64f339e10bffce656bb4db4c462bee302a968c32df31d063e784b1"
+    }
+  ]
+}

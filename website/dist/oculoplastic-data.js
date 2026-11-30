@@ -33,9 +33,9 @@
     ['치료를 정하는 과정','원인 확인','기능과 눈 건강 검사','치료 방법 상담']
    ],
    causes:[
-    ['노화에 따른 변화','나이가 들면서 눈꺼풀을 올리는 근육이나 연결 조직이 약해질 수 있습니다.','topic-care-oculoplastic-cause-1-v2.webp'],
-    ['선천적 요인','태어날 때부터 눈꺼풀을 올리는 근육이 충분히 발달하지 않은 경우도 있습니다.','topic-care-oculoplastic-cause-2-v2.webp'],
-    ['외상과 근육·신경 문제','외상이나 수술 후 변화, 근육 또는 신경 질환 등 관련 원인을 확인합니다.','topic-care-oculoplastic-cause-3-v3.webp']
+    ['눈꺼풀을 올리는 조직의 노화','나이가 들며 윗눈꺼풀을 들어 올리는 힘줄이 늘어나 눈꺼풀이 처질 수 있습니다.','topic-care-oculoplastic-cause-1-v2.webp'],
+    ['선천적인 근육 발달 차이','태어날 때부터 윗눈꺼풀을 올리는 근육이 충분히 발달하지 않아 눈을 크게 뜨기 어려울 수 있습니다.','topic-care-oculoplastic-cause-2-v2.webp'],
+    ['신경·근육 문제와 외상','신경이나 근육의 이상, 외상 또는 수술 후 손상으로 윗눈꺼풀을 올리는 힘이 약해질 수 있습니다.','topic-care-oculoplastic-cause-3-v3.webp']
    ],
    checkImage:'topic-care-oculoplastic-check-v2.webp',
    checks:[
@@ -77,9 +77,9 @@
     ['검사와 치료의 순서','눈꺼풀 위치 확인','각막 상태 확인','원인에 맞는 치료']
    ],
    causes:[
-    ['노화에 따른 조직 변화','눈꺼풀을 지지하는 조직과 근육의 변화로 눈꺼풀이 안쪽으로 말릴 수 있습니다.','topic-care-oculoplastic-cause-1-v2.webp'],
-    ['염증과 흉터','눈꺼풀 안쪽에 생긴 염증이나 흉터가 눈꺼풀 위치에 영향을 줄 수 있습니다.','topic-care-oculoplastic-cause-3-v3.webp'],
-    ['근육 수축과 선천적 구조','눈 주변 근육의 수축이나 태어날 때부터의 눈꺼풀 구조도 함께 확인합니다.','topic-care-oculoplastic-cause-2-v2.webp']
+    ['느슨해진 눈꺼풀 조직','나이가 들며 아래눈꺼풀을 받치는 조직이 약해지면 눈꺼풀 가장자리가 안쪽으로 말릴 수 있습니다.','cause-entropion-aging-20261130-v1.webp'],
+    ['눈꺼풀 안쪽의 흉터','염증이나 외상으로 생긴 흉터가 눈꺼풀을 안쪽으로 당겨 속눈썹이 눈을 자극할 수 있습니다.','cause-entropion-scar-20261130-v1.webp'],
+    ['근육 수축과 선천적 구조','눈 주변 근육이 강하게 수축해 눈꺼풀이 말리거나, 드물게는 태어날 때부터 안쪽으로 말린 구조일 수 있습니다.','cause-entropion-spasm-20261130-v1.webp']
    ],
    checkImage:'topic-care-oculoplastic-check-v2.webp',
    checks:[
