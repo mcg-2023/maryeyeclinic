@@ -1,0 +1,122 @@
+{
+  "source": "jurye-video/병원소개_통합_30초_로고수정완료.mp4",
+  "sourceSHA256": "93177979c506f5cc78f4aaba2ca6dd2a4ea6b66abf856cb9cfa56def08f5cba7",
+  "provider": "Higgsfield",
+  "model": "reframe",
+  "approvedAndSpentCredits": 153.75,
+  "mode": "AI video reframing with generated ceiling, wall and floor extensions. Web encoding does not crop, scale or stretch the generated portrait frame.",
+  "portraitMediaQuery": "(max-width:700px) and (orientation:portrait)",
+  "sourcePreparation": "Original horizontal film split at5/10/20/25seconds and normalized to1280x720,24fps without cropping.",
+  "scenes": [
+    {
+      "index": 1,
+      "sourceStart": 0,
+      "sourceDuration": 5,
+      "mediaId": "6ce3bfa0-6662-4795-a55c-058dcc82310d",
+      "jobId": "7a02e1f5-c3bf-439f-9483-80b22c965b23",
+      "outputFrames": 120,
+      "quotedCredits": 26.25
+    },
+    {
+      "index": 2,
+      "sourceStart": 5,
+      "sourceDuration": 5,
+      "mediaId": "175d5a16-74bc-4673-b80d-78b8c197f611",
+      "jobId": "2794a94c-100a-4a4e-8a63-2224698f103a",
+      "outputFrames": 120,
+      "quotedCredits": 26.25
+    },
+    {
+      "index": 3,
+      "sourceStart": 10,
+      "sourceDuration": 10,
+      "mediaId": "887feadf-c265-405d-9972-28cd239b73c9",
+      "jobId": "58f53c4b-970c-41c4-9129-3f7ceb744e88",
+      "outputFrames": 240,
+      "quotedCredits": 48.75
+    },
+    {
+      "index": 4,
+      "sourceStart": 20,
+      "sourceDuration": 5,
+      "mediaId": "4adfadda-4100-464f-a44e-199a7b78d09c",
+      "jobId": "ef9746c3-0609-4489-938c-1017e95817f3",
+      "outputFrames": 120,
+      "quotedCredits": 26.25
+    },
+    {
+      "index": 5,
+      "sourceStart": 25,
+      "sourceDuration": 5,
+      "mediaId": "9251e621-da97-4b4a-bc93-7e30e96a4134",
+      "jobId": "cd17b36d-290e-45d8-b393-79110887a31d",
+      "outputFrames": 120,
+      "quotedCredits": 26.25
+    }
+  ],
+  "continuityEdit": "Scene2 uses its first96frames(4seconds), retimed to120frames(5seconds), to exclude an AI-generated trouser/shoe color discontinuity after4seconds. Other scenes drop only the provider extra end frame.",
+  "output": {
+    "width": 720,
+    "height": 1280,
+    "frames": 720,
+    "frameRate": 24,
+    "durationSeconds": 30,
+    "assets": [
+      {
+        "file": "clinic-hero-mobile-higgsfield-20261130-v2.mp4",
+        "bytes": 7096792,
+        "sha256": "0dddb40504d15a3e0521825c4372f5c75aa65e89e60e3d1e6b29cc2212ff04a6",
+        "codec": "h264",
+        "profile": "Main",
+        "width": 720,
+        "height": 1280,
+        "frameRate": "24/1",
+        "frames": 720,
+        "durationSeconds": 30,
+        "decodeErrors": 0
+      },
+      {
+        "file": "clinic-hero-mobile-higgsfield-20261130-v2.webm",
+        "bytes": 3487374,
+        "sha256": "94f2eaa068d4cd35bf1888257b9e1cf1d8c1e101ecaf95967467f88fa7929db3",
+        "codec": "vp9",
+        "profile": "Profile 0",
+        "width": 720,
+        "height": 1280,
+        "frameRate": "24/1",
+        "frames": 720,
+        "durationSeconds": 30,
+        "decodeErrors": 0
+      },
+      {
+        "file": "clinic-hero-mobile-higgsfield-poster-20261130-v2.jpg",
+        "bytes": 81745,
+        "sha256": "311fba8996f9514dbc6b6a63db13cd8afbeec84b16a8b94f09414461109c55fd"
+      }
+    ]
+  },
+  "presentation": "Portrait film and poster use centered cover framing, with existing white hero text over the lower portion. Landscape and desktop keep the original horizontal film.",
+  "verification": {
+    "decode": "Both formats fully decoded without errors.",
+    "faststartAtoms": [
+      {
+        "type": "ftyp",
+        "offset": 0
+      },
+      {
+        "type": "moov",
+        "offset": 32
+      },
+      {
+        "type": "free",
+        "offset": 9525
+      },
+      {
+        "type": "mdat",
+        "offset": 9533
+      }
+    ],
+    "desktopOriginalSHA256": "93177979c506f5cc78f4aaba2ca6dd2a4ea6b66abf856cb9cfa56def08f5cba7",
+    "visual": "Each generated scene sampled across its full duration. Faces, hands, key equipment and signage reviewed. Minor AI detail changes remain in extended background areas."
+  }
+}
