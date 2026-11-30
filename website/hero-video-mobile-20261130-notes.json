@@ -1,0 +1,103 @@
+{
+  "source": "../jurye-video/병원소개_통합_30초_로고수정완료.mp4",
+  "sourceSha256": "93177979c506f5cc78f4aaba2ca6dd2a4ea6b66abf856cb9cfa56def08f5cba7",
+  "mode": "Deterministic FFmpeg reframing; no generated content or source retouching.",
+  "portraitMediaQuery": "(max-width:700px) and (orientation:portrait)",
+  "output": {
+    "width": 720,
+    "height": 1280,
+    "durationSeconds": 30,
+    "framesPerSecond": 24,
+    "frameCount": 720,
+    "assets": [
+      {
+        "file": "clinic-hero-mobile-20261130-v1.mp4",
+        "bytes": 5575215,
+        "sha256": "c143dff13a7566525ffe39dab0b7e9c27ec18767d7afbe40cc7ae6a716b7749d"
+      },
+      {
+        "file": "clinic-hero-mobile-20261130-v1.webm",
+        "bytes": 2419542,
+        "sha256": "c1165acaaca00296dee8250cb40cdd0c2b7b67a0d0aa747ec4d9850fbd8f4b27"
+      },
+      {
+        "file": "clinic-hero-mobile-poster-20261130-v1.jpg",
+        "bytes": 59151,
+        "sha256": "1fdfe3132ed8bdafd82f0eb65502e31b3444933e9bb795e346eb445ea2b5bcf8"
+      }
+    ]
+  },
+  "crop": {
+    "width": 608,
+    "height": 1080,
+    "y": 0,
+    "filter": "crop=608:1080:'if(lt(t,5),210,if(lt(t,10),960,if(lt(t,13.7),690,if(lt(t,14.7),690+260*(t-13.7)*(t-13.7)*(3-2*(t-13.7)),if(lt(t,20),950,if(lt(t,25),1100,if(lt(t,27),930-30*((t-25)/2)*((t-25)/2)*(3-2*((t-25)/2)),900)))))))':0,scale=720:1280:flags=lanczos,setsar=1,format=yuv420p",
+    "hardCutsSeconds": [
+      5,
+      10,
+      20,
+      25
+    ],
+    "timeline": [
+      {
+        "from": 0,
+        "to": 5,
+        "x": 210
+      },
+      {
+        "from": 5,
+        "to": 10,
+        "x": 960
+      },
+      {
+        "from": 10,
+        "to": 13.7,
+        "x": 690
+      },
+      {
+        "from": 13.7,
+        "to": 14.7,
+        "xFrom": 690,
+        "xTo": 950,
+        "interpolation": "smoothstep"
+      },
+      {
+        "from": 14.7,
+        "to": 20,
+        "x": 950
+      },
+      {
+        "from": 20,
+        "to": 25,
+        "x": 1100
+      },
+      {
+        "from": 25,
+        "to": 27,
+        "xFrom": 930,
+        "xTo": 900,
+        "interpolation": "smoothstep"
+      },
+      {
+        "from": 27,
+        "to": 30,
+        "x": 900
+      }
+    ]
+  },
+  "encoding": {
+    "mp4": "H.264 Main Level 3.1, CRF 20, yuv420p, faststart",
+    "webm": "VP9, CRF 31, yuv420p",
+    "audio": "none, matching the silent source"
+  },
+  "desktop": "Original 1920x1080 MP4 and WebM remain unchanged. Landscape phone orientation also uses the original film.",
+  "presentation": "Portrait video fills the opening space between the header and mobile quick links; existing text follows below. Replay control stays inside the video and clear of the chatbot.",
+  "verification": {
+    "media": "720 frames decoded in both formats; MP4 moov before mdat. Corrected head movement checked at 14.1, 14.3, 14.5, 14.7 and 15.1 seconds.",
+    "ssimAgainstIntendedCrop": {
+      "mp4": 0.99302,
+      "webm": 0.990477
+    },
+    "browser": "Portrait and landscape/desktop playback, time preservation on rotation, format fallback, reduced motion, manual retry and no duplicate desktop video requests on portrait load verified."
+  }
+}

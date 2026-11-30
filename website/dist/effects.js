@@ -137,8 +137,18 @@
  function initHeroVideo(){
   const video=document.getElementById('hero-video'),hero=video.closest('.hero');
   const button=hero.querySelector('[data-video-play]'),label=button.querySelector('[data-video-label]'),icon=button.querySelector('[data-video-icon]');
-  let userPaused=false,visible=true,alternateTried=false,manualPlayback=false,failedSources=0;
-  video.muted=true;video.defaultMuted=true;video.playsInline=true;button.hidden=false;
+  const portrait=matchMedia('(max-width:700px) and (orientation:portrait)'),visual=hero.querySelector('.hero-visual');
+  const groups={
+   landscape:{poster:video.dataset.desktopPoster||'assets/clinic-hero-poster-20261130.jpg',sources:[[video.dataset.desktopMp4||'assets/clinic-hero-20261130.mp4','video/mp4'],[video.dataset.desktopWebm||'assets/clinic-hero-20261130.webm','video/webm']]},
+   portrait:{poster:video.dataset.mobilePoster||'assets/clinic-hero-mobile-poster-20261130-v1.jpg',sources:[[video.dataset.mobileMp4||'assets/clinic-hero-mobile-20261130-v1.mp4','video/mp4'],[video.dataset.mobileWebm||'assets/clinic-hero-mobile-20261130-v1.webm','video/webm']]}
+  };
+  let userPaused=false,visible=true,manualPlayback=false,suspended=false,metadataReady=false;
+  let layout='',candidates=[],candidate=0,revision=0,expectedSource='',resumeAt=0,playPending=0,watchdog=null,sourceCleanup=null;
+  video.muted=true;video.defaultMuted=true;video.playsInline=true;video.autoplay=false;button.hidden=false;
+  function position(){return metadataReady&&Number.isFinite(video.currentTime)?video.currentTime:resumeAt;}
+  function current(token){return !suspended&&token===revision&&video.src===expectedSource&&(!video.currentSrc||video.currentSrc===expectedSource);}
+  function allowed(){return !suspended&&!userPaused&&(!motion.matches||manualPlayback)&&!document.hidden&&visible&&!hero.classList.contains('video-unavailable');}
+  function clearWatchdog(){clearTimeout(watchdog);watchdog=null;}
   function report(error){
    hero.dataset.videoError=String(error?.code||error?.name||'autoplay-blocked');
    hero.classList.add('video-needs-play');
@@ -157,41 +167,90 @@
    hero.dataset.autoplay=paused?'paused':'playing';
    if(!paused){hero.classList.remove('video-needs-play','video-unavailable');delete hero.dataset.videoError;}
   }
-  function play(){video.play()?.catch(error=>{report(error);paint();});}
+  function unavailable(error){clearWatchdog();video.pause();metadataReady=false;hero.classList.add('video-unavailable');report(error);paint();}
+  function advance(error,token){
+   if(!current(token))return;
+   resumeAt=position();
+   if(candidate+1<candidates.length){candidate++;loadSource();}
+   else unavailable(error);
+  }
+  function armWatchdog(token){
+   clearWatchdog();
+   if(!allowed())return;
+   watchdog=setTimeout(()=>{
+    watchdog=null;if(!current(token)||!allowed())return;
+    if(!metadataReady||video.readyState<2)advance({name:'source-timeout'},token);
+    else if(video.paused){hero.classList.add('video-needs-play');paint();}
+   },9000);
+  }
+  function play(){
+   if(!metadataReady||!allowed()||playPending===revision)return;
+   const token=revision;playPending=token;
+   function failed(error){
+    if(!current(token))return;
+    playPending=0;
+    if(error?.name==='AbortError')return;
+    if(error?.name==='NotSupportedError'){advance(error,token);return;}
+    report(error);paint();
+   }
+   try{Promise.resolve(video.play()).then(()=>{
+    if(!current(token))return;
+    playPending=0;if(!allowed())video.pause();paint();
+   },failed);}catch(error){failed(error);}
+  }
   function sync(){
-   if(userPaused||(motion.matches&&!manualPlayback)||document.hidden||!visible){video.pause();paint();if(motion.matches)hero.classList.add('video-needs-play');return;}
+   if(suspended)return;
+   if(!allowed()){
+    clearWatchdog();video.pause();paint();
+    if(userPaused||(motion.matches&&!manualPlayback))hero.classList.add('video-needs-play');
+    return;
+   }
+   if(!metadataReady||video.readyState<2)armWatchdog(revision);
+   if(!video.paused&&video.readyState>=2){paint();return;}
    play();
+  }
+  function loadSource(){
+   sourceCleanup?.();clearWatchdog();
+   const token=++revision;metadataReady=false;playPending=0;
+   expectedSource=new URL(candidates[candidate][0],document.baseURI).href;
+   hero.classList.remove('video-unavailable');delete hero.dataset.videoError;
+   video.pause();video.preload=allowed()?'auto':'metadata';
+   function metadata(){
+    if(!current(token)||video.readyState<1||metadataReady)return;
+    const duration=video.duration,target=Number.isFinite(duration)&&duration>0?Math.min(Math.max(0,resumeAt),Math.max(0,duration-.05)):0;
+    try{if(target>0)video.currentTime=target;}catch{}
+    resumeAt=target;metadataReady=true;sync();
+   }
+   function data(){if(current(token))sync();}
+   function error(){if(current(token)&&video.error)advance(video.error,token);}
+   video.addEventListener('loadedmetadata',metadata);video.addEventListener('loadeddata',data);video.addEventListener('error',error);
+   sourceCleanup=()=>{video.removeEventListener('loadedmetadata',metadata);video.removeEventListener('loadeddata',data);video.removeEventListener('error',error);};
+   video.src=expectedSource;video.load();paint();sync();
+  }
+  function selectLayout(force=false){
+   if(suspended)return;
+   const next=portrait.matches?'portrait':'landscape';if(next===layout&&!force)return;
+   resumeAt=position();layout=next;
+   const group=groups[layout];hero.dataset.videoLayout=layout;video.poster=group.poster;
+   if(visual)visual.style.backgroundImage='url("'+group.poster+'")';
+   candidates=group.sources.filter(source=>video.canPlayType(source[1])!=='');candidate=0;
+   if(!candidates.length){sourceCleanup?.();revision++;video.removeAttribute('src');video.load();unavailable({name:'format-unavailable'});return;}
+   loadSource();
   }
   button.addEventListener('click',()=>{
    userPaused=!video.paused&&video.readyState>=2;
-   if(userPaused)video.pause();
-   else{manualPlayback=true;if(video.error||video.networkState===3){failedSources=0;video.load();}play();}
+   if(userPaused){hero.classList.add('video-needs-play');sync();}
+   else{manualPlayback=true;if(hero.classList.contains('video-unavailable')||video.error||video.networkState===3)selectLayout(true);else sync();}
    paint();
   });
   video.addEventListener('play',paint);video.addEventListener('playing',paint);video.addEventListener('pause',paint);
-  video.addEventListener('loadeddata',sync);
-  const sources=[...video.querySelectorAll('source')];
-  sources.forEach(source=>source.addEventListener('error',()=>{
-   failedSources++;
-   if(failedSources>=sources.length){report({name:'source-unavailable'});hero.classList.add('video-unavailable');paint();}
-  }));
-  video.addEventListener('error',()=>{
-   report(video.error);
-   if(!alternateTried){
-    alternateTried=true;
-    video.src='assets/clinic-hero-20261130.webm';video.load();play();
-   }else{video.pause();hero.classList.add('video-unavailable');paint();}
-  });
-  const watchdog=setTimeout(()=>{
-   if(visible&&!document.hidden&&(video.paused||video.readyState<2)){
-    hero.classList.add('video-needs-play');
-    if(video.readyState===0&&video.networkState===3){report({name:'source-unavailable'});video.pause();hero.classList.add('video-unavailable');}
-    paint();
-   }
-  },9000);
+  video.addEventListener('playing',clearWatchdog);
   document.addEventListener('visibilitychange',sync);motion.addEventListener?.('change',sync);
+  portrait.addEventListener('change',()=>selectLayout());
   if(typeof IntersectionObserver==='function')new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.1}).observe(hero);
-  cleanups.push(()=>{clearTimeout(watchdog);video.pause();});sync();paint();
+  window.addEventListener('pageshow',event=>{if(event.persisted){suspended=false;selectLayout(true);}});
+  cleanups.push(()=>{resumeAt=position();suspended=true;revision++;clearWatchdog();sourceCleanup?.();video.pause();});
+  selectLayout();paint();
  }
  function initDoctors(){
   const root=document.getElementById('doctors'),track=document.getElementById('doctor-track');
