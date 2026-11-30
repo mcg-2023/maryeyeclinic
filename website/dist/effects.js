@@ -276,11 +276,28 @@
   });
   const bar=document.createElement('div');bar.className='lifecare-progress';bar.setAttribute('aria-hidden','true');bar.innerHTML='<span class="lifecare-fill"></span><span class="lifecare-thumb"></span>';
   track.before(nav,bar);root.classList.add('lifecare-ready');
-  let selected=0,frame=null,start=null,elapsed=0,hovered=false,lastAnimation=null,doctorInView=false;
+  let selected=0,frame=null,start=null,elapsed=0,hovered=false,lastAnimation=null,doctorInView=false,doctorVisible=false;
   const mobile=matchMedia('(max-width:1024px)'),fill=bar.firstElementChild,thumb=bar.lastElementChild;
-  function paint(progress){const value=(selected+progress)/cards.length*100;fill.style.width=value+'%';thumb.style.left=value+'%';}
+  let progressWidth=0,lastProgress=0;
+  function paint(progress){
+   lastProgress=progress;const value=(selected+progress)/cards.length;
+   if(mobile.matches){
+    fill.style.transform='scaleX('+value+')';
+    thumb.style.transform='translate3d(calc('+value*progressWidth+'px - 50%),-50%,0)';
+   }else{fill.style.width=value*100+'%';thumb.style.left=value*100+'%';}
+  }
+  function progressLayout(){
+   progressWidth=bar.clientWidth;
+   if(mobile.matches){fill.style.width='100%';fill.style.transformOrigin='left center';thumb.style.left='0';}
+   else{fill.style.removeProperty('transform');fill.style.removeProperty('transform-origin');thumb.style.removeProperty('transform');}
+   paint(lastProgress);resume();
+  }
+  const progressResize=typeof ResizeObserver==='function'?new ResizeObserver(entries=>{
+   progressWidth=entries[0].contentRect.width;if(mobile.matches)paint(lastProgress);
+  }):null;
+  progressResize?.observe(bar);
   function stop(){if(frame!==null)cancelAnimationFrame(frame);frame=null;start=null;}
-  function blocked(){return hovered||document.hidden||motion.matches;}
+  function blocked(){return hovered||document.hidden||motion.matches||(mobile.matches&&!doctorVisible);}
   function tick(time){
    frame=null;if(blocked())return;
    if(start===null)start=time;
@@ -308,6 +325,7 @@
   });
   track.addEventListener('mouseenter',()=>{hovered=true;resume();});track.addEventListener('mouseleave',()=>{hovered=false;resume();});
   document.addEventListener('visibilitychange',resume);
+  mobile.addEventListener('change',progressLayout);
   motion.addEventListener?.('change',()=>{lastAnimation?.cancel();resume();});
   const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
   let lightFrame=null,lightPoint=null;
@@ -334,6 +352,7 @@
   root.classList.add('doctor-entry-pending');
   const entryObserver=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{
+    const wasVisible=doctorVisible;doctorVisible=entry.isIntersecting;
     if(entry.isIntersecting&&entry.intersectionRect.height>=Math.min(entry.boundingClientRect.height,window.innerHeight-100)*.7&&!doctorInView){
      doctorInView=true;
      root.classList.remove('doctor-entry-pending');
@@ -342,11 +361,13 @@
      lastAnimation?.cancel();
      root.classList.add('doctor-entry-pending');
     }
+    if(mobile.matches&&wasVisible!==doctorVisible)resume();
    });
   },{threshold:Array.from({length:21},(_,i)=>i/20),rootMargin:'-100px 0px 0px 0px'});
   entryObserver.observe(track);
+  progressLayout();
   select(0);
-  cleanups.push(()=>{entryObserver.disconnect();root.classList.remove('doctor-entry-pending');stop();lastAnimation?.cancel();});
+  cleanups.push(()=>{entryObserver.disconnect();progressResize?.disconnect();mobile.removeEventListener('change',progressLayout);root.classList.remove('doctor-entry-pending');stop();lastAnimation?.cancel();});
  }
  function initHeader(){
   const header=document.querySelector('.header'),menu=document.getElementById('mega'),nav=document.getElementById('nav'),toggle=document.getElementById('menu-toggle');
@@ -488,7 +509,8 @@
   stage.className='mission-cover-stage';sheet.className='mission-cover-sheet';
   const following=[mission];
   history.before(stage);stage.append(history,sheet);sheet.append(...following);
-  let frame=null,geometry=null,lastOffset=null,lastVisible=null;
+  const touchLayout=matchMedia('(max-width:1023px), (hover:none) and (pointer:coarse)');
+  let frame=null,scrollFrame=null,geometry=null,lastOffset=null,lastVisible=null,lastDrift=null,lastYears=null,lastWidth=window.innerWidth,stableViewport=window.innerHeight,lastHistoryHeight=null;
   const update=()=>{
    if(!geometry)return;
    const {ready,viewport,start,historyHeight,extra}=geometry;
@@ -497,8 +519,9 @@
    const progress=Math.max(0,Math.min(1,(distance-viewport*.25-journey)/(viewport*1.95)));
    if(journey){
     const tour=ready?Math.min(1,distance/journey):0;
-    history.style.setProperty('--history-drift',(-tour*viewport*1.2).toFixed(2)+'px');
-    history.classList.toggle('history-show-years',tour>=.5||!ready);
+    const drift=(-tour*viewport*1.2).toFixed(2)+'px',years=tour>=.5||!ready;
+    if(lastDrift!==drift){history.style.setProperty('--history-drift',drift);lastDrift=drift;}
+    if(lastYears!==years){history.classList.toggle('history-show-years',years);lastYears=years;}
    }
    const offset=ready?Math.max(0,Math.min(extra,distance-progress*viewport)):0;
    const top=start+historyHeight-window.scrollY+offset;
@@ -511,34 +534,70 @@
    frame=null;
    const ready=!motion.matches&&window.innerHeight>0;
    stage.classList.toggle('cover-enabled',ready);
-   const viewport=window.innerHeight,extra=viewport*(history.classList.contains('history-journey')?2.6:1.2);
    const historyHeight=history.offsetHeight,sheetHeight=sheet.offsetHeight;
+   if(lastHistoryHeight!==historyHeight){stableViewport=window.innerHeight;lastHistoryHeight=historyHeight;}
+   // The sticky scene uses 100svh. Follow that stable height on touch layouts,
+   // rather than rebuilding the cover when browser chrome expands or collapses.
+   const viewport=touchLayout.matches?Math.min(historyHeight,stableViewport):window.innerHeight,extra=viewport*(history.classList.contains('history-journey')?2.6:1.2);
    const start=stage.getBoundingClientRect().top+window.scrollY;
    geometry={ready,viewport,start,historyHeight,extra};
    stage.dataset.coverStop=String(start+historyHeight+extra+(sheetHeight-viewport)/2);
    const height=ready?(historyHeight+sheetHeight+extra)+'px':'';
    if(stage.style.height!==height)stage.style.height=height;
-   lastOffset=null;lastVisible=null;update();
+   lastOffset=null;lastVisible=null;lastDrift=null;lastYears=null;update();
   };
   const schedule=()=>{if(frame===null)frame=requestAnimationFrame(measure);};
-  window.addEventListener('scroll',update,{passive:true});
+  const scroll=()=>{
+   if(!touchLayout.matches){update();return;}
+   if(scrollFrame===null)scrollFrame=requestAnimationFrame(()=>{scrollFrame=null;update();});
+  };
+  const resize=()=>{
+   const width=window.innerWidth;
+   if(!touchLayout.matches||width!==lastWidth){lastWidth=width;stableViewport=window.innerHeight;schedule();}
+  };
+  window.addEventListener('scroll',scroll,{passive:true});
   window.addEventListener('mission-scroll-tick',update);
-  window.addEventListener('resize',schedule,{passive:true});
+  window.addEventListener('resize',resize,{passive:true});
   window.addEventListener('load',schedule);
   motion.addEventListener?.('change',schedule);
+  touchLayout.addEventListener('change',schedule);
   const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
   resizeObserver?.observe(history);resizeObserver?.observe(sheet);
   document.fonts?.ready.then(schedule);measure();
   cleanups.push(()=>{
-   window.removeEventListener('scroll',update);window.removeEventListener('mission-scroll-tick',update);
-   window.removeEventListener('resize',schedule);window.removeEventListener('load',schedule);
+   window.removeEventListener('scroll',scroll);window.removeEventListener('mission-scroll-tick',update);
+   window.removeEventListener('resize',resize);window.removeEventListener('load',schedule);
    resizeObserver?.disconnect();motion.removeEventListener?.('change',schedule);
+   touchLayout.removeEventListener('change',schedule);
    if(frame!==null)cancelAnimationFrame(frame);
+   if(scrollFrame!==null)cancelAnimationFrame(scrollFrame);
    stage.before(history,...following);stage.remove();mission.classList.remove('mission-copy-visible');
   });
  }
+ function initViewportMotion(){
+  if(!document.querySelector('.hero.hero-video')||typeof IntersectionObserver!=='function')return;
+  const mobile=matchMedia('(max-width:1023px), (hover:none) and (pointer:coarse)');
+  const targets=[...document.querySelectorAll('#history,#promise,.mission-cover-sheet,.footer')];
+  let observer=null;
+  function setup(){
+   observer?.disconnect();observer=null;
+   targets.forEach(el=>el.classList.remove('motion-offscreen'));
+   if(!mobile.matches||motion.matches)return;
+   observer=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('motion-offscreen',!entry.isIntersecting||document.hidden)),{rootMargin:'200px 0px'});
+   targets.forEach(el=>{el.classList.add('motion-offscreen');observer.observe(el);});
+  }
+  function visibility(){
+   if(!mobile.matches)return;
+   if(document.hidden)targets.forEach(el=>el.classList.add('motion-offscreen'));
+   else setup();
+  }
+  mobile.addEventListener('change',setup);motion.addEventListener('change',setup);
+  document.addEventListener('visibilitychange',visibility);setup();
+  cleanups.push(()=>{observer?.disconnect();mobile.removeEventListener('change',setup);motion.removeEventListener('change',setup);document.removeEventListener('visibilitychange',visibility);targets.forEach(el=>el.classList.remove('motion-offscreen'));});
+ }
  safe(initMissionCover);
  safe(initDoctors);safe(initReveal);safe(initCount);safe(initDoctorDetailMotion);safe(initHistoryMotion);
+ safe(initViewportMotion);
  window.addEventListener('pagehide',()=>cleanups.forEach(fn=>fn()));
 })();
 

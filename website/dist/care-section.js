@@ -62,7 +62,7 @@
    }
    layer.append(soft);
    const originalDivider=comparison.querySelector(':scope>.care-divider');
-   if(originalDivider){const divider=document.createElement('span');divider.className='care-mobile-transition-divider';divider.style.left=getComputedStyle(originalDivider).left;layer.append(divider);}
+   if(originalDivider){const divider=document.createElement('span'),style=getComputedStyle(originalDivider);divider.className='care-mobile-transition-divider';divider.style.left=style.left;divider.style.transform=style.transform;layer.append(divider);}
   }
   comparison.append(layer);return layer;
  }
