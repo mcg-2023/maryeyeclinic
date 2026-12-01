@@ -14,6 +14,7 @@ template=template.replace('<nav id="nav" aria-label="주 메뉴"></nav>','<nav i
 for(const key of ROUTES){
  const file=key?key+'.html':'index.html',title=titleFor(key);
  let html=template.replace(/<main id="main" tabindex="-1">[\s\S]*?<\/main>/,'<main id="main" tabindex="-1">'+renderPage(key)+'</main>');
+ if(!key)html=html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',meta=>meta+'<script data-home-reload>'+fs.readFileSync('dist/home-reload.js','utf8')+'</script>');
  if(key){
   html=html.replace('<body>','<body class="subpage">');
   let assets='<script src="oculoplastic-data.js" defer></script><script src="category-data.js" defer></script><script src="sub-visual.js" defer></script>';
