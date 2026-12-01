@@ -94,9 +94,18 @@
   {
     "id": "inpatient",
     "title": "입원실",
-    "cover": null,
-    "description": "",
-    "images": []
+    "cover": "facility-inpatient-01-v1.webp",
+    "description": "편안하게 안정을 취할 수 있는 입원 공간입니다.",
+    "images": [
+      {
+        "src": "assets/facility-inpatient-01-v1.webp",
+        "alt": "주례성모안과 입원실 사진 1"
+      },
+      {
+        "src": "assets/facility-inpatient-02-v1.webp",
+        "alt": "주례성모안과 입원실 사진 2"
+      }
+    ]
   },
   {
     "id": "recovery",

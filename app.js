@@ -20,7 +20,7 @@ const SPACES=[
  ['안내데스크','image24.png','진료 접수와 내원 안내를 도와드립니다.'],
  ['검사실','image25.png','눈 상태를 살피는 검사 공간입니다.'],
  ['진료실','facility-treatment-01-v2.webp','검사 결과를 확인하고 진료 방향을 상담합니다.'],
- ['입원실',null,''],
+ ['입원실','facility-inpatient-01-v1.webp','편안하게 안정을 취할 수 있는 입원 공간입니다.'],
  ['회복실','facility-recovery-01-v2.webp','진료 후 편안하게 쉬어가는 공간입니다.'],
  ['렌즈실',null,''],
  ['상담실','facility-counseling-01-v1.webp','진료와 검사에 관한 상담을 나누는 공간입니다.']
