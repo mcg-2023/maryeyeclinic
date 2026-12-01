@@ -510,30 +510,18 @@
   const following=[mission];
   history.before(stage);stage.append(history,sheet);sheet.append(...following);
   const touchLayout=matchMedia('(max-width:1023px), (hover:none) and (pointer:coarse)');
+  const compactHistory=matchMedia('(max-width:700px)');
   let frame=null,scrollFrame=null,geometry=null,lastOffset=null,lastVisible=null,lastDrift=null,lastYears=null,lastWidth=window.innerWidth,stableViewport=window.innerHeight,lastHistoryHeight=null;
-  let coverAnimation=null,coverMode='script',coverKey='';
+  let coverMode='script',coverKey='';
   function configureCover({ready,viewport,start,extra}){
    const key=[ready,touchLayout.matches,viewport,start,extra].join(':');
    if(coverKey===key)return;
-   coverKey=key;coverAnimation?.cancel();coverAnimation=null;coverMode=ready?'script':'static';
+   coverKey=key;coverMode=ready?'script':'static';
    sheet.style.marginTop='';sheet.style.transform='';
    if(ready&&touchLayout.matches){
-    // Native scroll timelines stay in sync with touch momentum, even when the
-    // main thread is busy. Keep exactly the same hold and rise as the PC cover.
-    if(typeof ScrollTimeline==='function'&&CSS.supports('animation-range-start','1px')){
-     try{
-      const hold=viewport*(history.classList.contains('history-journey')?1.65:.25),end=extra+viewport;
-      coverAnimation=sheet.animate([
-       {transform:'translate3d(0,0,0)',offset:0},
-       {transform:'translate3d(0,'+hold+'px,0)',offset:hold/end},
-       {transform:'translate3d(0,'+extra+'px,0)',offset:1}
-      ],{timeline:new ScrollTimeline({source:document.scrollingElement||document.documentElement,axis:'block'}),rangeStart:start+'px',rangeEnd:(start+end)+'px',fill:'both',easing:'linear'});
-      coverMode='timeline';
-     }catch{coverAnimation?.cancel();coverAnimation=null;}
-    }
-    // Older phones use normal scrolling for the foreground sheet. Its final
-    // position and total section height are unchanged, without JS counter-scroll.
-    if(!coverAnimation){coverMode='native';sheet.style.marginTop=extra+'px';}
+    // After the first swipe reveals 13 years, the next swipe brings up the
+    // foreground through native scrolling, with no scroll-linked transforms.
+    coverMode='native';sheet.style.marginTop=extra+'px';
    }
    stage.dataset.coverMotion=coverMode;
   }
@@ -546,13 +534,16 @@
    if(journey){
     const tour=ready?Math.min(1,distance/journey):0;
     // Reveal the anniversary on the first deliberate scroll on touch layouts.
-    const drift=(-tour*viewport*1.2).toFixed(2)+'px',years=!ready||(touchLayout.matches?distance>=40:tour>=.5);
-    if(lastDrift!==drift){history.style.setProperty('--history-drift',drift);lastDrift=drift;}
+    const years=!ready||(touchLayout.matches?distance>=40:tour>=.5);
+    if(!compactHistory.matches){
+     const drift=(-tour*viewport*1.2).toFixed(2)+'px';
+     if(lastDrift!==drift){history.style.setProperty('--history-drift',drift);lastDrift=drift;}
+    }
     if(lastYears!==years){history.classList.toggle('history-show-years',years);lastYears=years;}
    }
    const offset=coverMode==='native'?extra:ready?Math.max(0,Math.min(extra,distance-progress*viewport)):0;
    const top=start+historyHeight-window.scrollY+offset;
-   const visible=!ready||top<=viewport*.3;
+   const visible=!ready||top<=viewport*(touchLayout.matches?0.9:0.3);
    // Scroll frames only write composited properties; measurements happen on resize.
    if((coverMode==='script'||coverMode==='static')&&lastOffset!==offset){sheet.style.transform=ready?'translate3d(0,'+offset+'px,0)':'';lastOffset=offset;}
    if(lastVisible!==visible){mission.classList.toggle('mission-copy-visible',visible);lastVisible=visible;}
@@ -565,7 +556,10 @@
    if(lastHistoryHeight!==historyHeight){stableViewport=window.innerHeight;lastHistoryHeight=historyHeight;}
    // The sticky scene uses 100svh. Follow that stable height on touch layouts,
    // rather than rebuilding the cover when browser chrome expands or collapses.
-   const viewport=touchLayout.matches?Math.min(historyHeight,stableViewport):window.innerHeight,extra=viewport*(history.classList.contains('history-journey')?2.6:1.2);
+   const viewport=touchLayout.matches?Math.min(historyHeight,stableViewport):window.innerHeight;
+   // Keep just 80px between the mobile milestone and the incoming section.
+   // Account for the history minimum height on short landscape screens.
+   const extra=touchLayout.matches?80-Math.max(0,historyHeight-viewport):viewport*(history.classList.contains('history-journey')?2.6:1.2);
    const start=stage.getBoundingClientRect().top+window.scrollY;
    geometry={ready,viewport,start,historyHeight,extra};
    stage.dataset.coverStop=String(start+historyHeight+extra+(sheetHeight-viewport)/2);
@@ -600,7 +594,7 @@
    touchLayout.removeEventListener('change',schedule);
    if(frame!==null)cancelAnimationFrame(frame);
    if(scrollFrame!==null)cancelAnimationFrame(scrollFrame);
-   coverAnimation?.cancel();sheet.style.marginTop='';sheet.style.transform='';
+   sheet.style.marginTop='';sheet.style.transform='';
    stage.before(history,...following);stage.remove();mission.classList.remove('mission-copy-visible');
   });
  }
