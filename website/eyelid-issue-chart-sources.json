@@ -1,0 +1,118 @@
+{
+  "verified": "2026-12-01",
+  "ptosis": {
+    "page": "care-ptosis",
+    "title": "Prevalence and associated factors of blepharoptosis in Korean adult population: The Korea National Health and Nutrition Examination Survey 2008–2011",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5518839/",
+    "country": "Korea",
+    "age": "40 years and older",
+    "finalAnalysisParticipants": 17286,
+    "definition": "MRD1 less than 2mm in either eye",
+    "charts": [
+      {
+        "title": "연령별 퇴행성 안검하수 유병률",
+        "unit": "%",
+        "values": [
+          [
+            "40–49",
+            5.4
+          ],
+          [
+            "50–59",
+            11.6
+          ],
+          [
+            "60–69",
+            19.8
+          ],
+          [
+            "70+",
+            32.8
+          ]
+        ],
+        "location": "Results paragraph 1"
+      },
+      {
+        "title": "눈꺼풀 올림 기능이 우수한 비율",
+        "unit": "%",
+        "values": [
+          [
+            "40–49",
+            76.9
+          ],
+          [
+            "50–59",
+            66.1
+          ],
+          [
+            "60–69",
+            49.8
+          ],
+          [
+            "70+",
+            33.7
+          ]
+        ],
+        "definition": "Right-eye levator function at least 12mm; proportion with excellent function, not blepharoptosis prevalence",
+        "location": "Results, Figure 2b discussion"
+      }
+    ]
+  },
+  "entropion": {
+    "page": "care-entropion",
+    "title": "Involutional entropion and ectropion of the lower eyelid: prevalence and associated risk factors in the elderly population",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21415800/",
+    "doi": "10.1097/IOP.0b013e3182115229",
+    "fullTextMirror": "https://www.academia.edu/99327734/Involutional_entropion_and_ectropion_of_the_lower_eyelid_Prevalence_and_associated_risk_factors_in_the_elderly_population",
+    "country": "Brazil",
+    "age": "60 years and older",
+    "participants": 24565,
+    "charts": [
+      {
+        "title": "연령별 퇴행성 안검내반 유병률",
+        "unit": "%",
+        "values": [
+          [
+            "60–69",
+            0.9
+          ],
+          [
+            "70–79",
+            2.1
+          ],
+          [
+            "80+",
+            7.6
+          ]
+        ],
+        "location": "Original paper Results, age-group paragraph",
+        "cases": [
+          123,
+          164,
+          241
+        ],
+        "population": [
+          13415,
+          7983,
+          3167
+        ]
+      },
+      {
+        "title": "성별 퇴행성 안검내반 유병률",
+        "unit": "%",
+        "values": [
+          [
+            "Male",
+            1.9
+          ],
+          [
+            "Female",
+            2.4
+          ]
+        ],
+        "location": "Original paper Results and PubMed abstract"
+      }
+    ],
+    "scope": "Involutional lower-lid entropion only; not ectropion, congenital entropion, Korean prevalence, or surgical outcomes"
+  }
+}

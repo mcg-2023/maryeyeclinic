@@ -1,6 +1,7 @@
 ﻿'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {ROUTES}=require('./dist/app.js');
+const categoryData=require('./dist/category-data.js');
 const used=new Set();let links=0,images=0;
 for(const r of ROUTES){
  const file=r?r+'.html':'index.html',html=fs.readFileSync('dist/'+file,'utf8');
@@ -14,6 +15,10 @@ for(const r of ROUTES){
   if(ref.startsWith('assets/')){used.add(ref);images++;}else links++;
  }
  for(const m of html.matchAll(/<img\b[^>]*>/g))assert(/\balt="[^"]+"/.test(m[0]),file+' image lacks alt');
+ if(categoryData[r]){
+  const issue=html.match(/<section\b[^>]*id="issue"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
+  assert(/\buc-stat-chart\b|\bclinic-surgery-chart\b/.test(issue),file+' Issue section must include a statistical chart');
+ }
  assert(!/href="#\/"/.test(html));
  assert(!/완치|부작용 없음|권위자|최첨단/.test(html));
 }
