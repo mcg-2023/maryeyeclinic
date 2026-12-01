@@ -20,6 +20,7 @@
  const children='https://pubmed.ncbi.nlm.nih.gov/24809740/';
  const myopia='https://bjo.bmj.com/content/bjophthalmol/109/3/362.full.pdf?with-ds=yes';
  const ptosis='https://pmc.ncbi.nlm.nih.gov/articles/PMC5518839/';
+ const entropion='https://pubmed.ncbi.nlm.nih.gov/21415800/';
  const presbyopia='https://www.aaojournal.org/article/S0161-6420%2817%2933797-1/fulltext';
  const diabetes='https://www.jkos.org/upload/pdf/jkos-2021-62-1-55.pdf';
  const chart=(title,unit,values,sourceName,source,note,max)=>({title,unit,values,sourceName,source,note,max});
@@ -35,6 +36,8 @@
  'pediatric-dream':[chart('세계 소아·청소년 근시 유병률 추정','%',[['1990년',24.32],['2023년',35.81]],'Liang 등 · British Journal of Ophthalmology',myopia,'50개국 연구를 종합한 세계 추정치입니다. 국내 통계나 드림렌즈 효과 수치가 아닙니다.',50),chart('세계 소아·청소년 근시 전망','%',[['2040년 전망',36.59],['2050년 전망',39.8]],'Liang 등 · British Journal of Ophthalmology',myopia,'미래 예측 모형의 추정값입니다. 실제 관측된 환자 비율과 구분해 보세요.',50)],
  'pediatric-exam':screening,
  'care-dry':[chart('안구건조증 진단 경험 비율','%',[['진단 경험',8],['그 외',92]],'국민건강영양조사 2010–2011 분석 · AJO 2014',dry,'국내 19–95세 대표 표본 연구입니다. 진단 경험이 없는 집단에 미진단자가 있을 수 있습니다.',100),chart('안구건조 증상 경험 비율','%',[['증상 경험',14.4],['그 외',85.6]],'국민건강영양조사 2010–2011 분석 · AJO 2014',dry,'동일 연구의 증상 경험 기준입니다. 진단 경험과는 다른 지표입니다.',100)],
+ 'care-ptosis':[chart('연령별 퇴행성 안검하수 유병률','%',[['40–49세',5.4],['50–59세',11.6],['60–69세',19.8],['70세 이상',32.8]],'국민건강영양조사 2008–2011 분석 · Eye 2017',ptosis,'국민건강영양조사 2008–2011 자료를 분석한 국내 40세 이상 연구입니다.',40),chart('눈꺼풀 올림 기능이 우수한 비율','%',[['40–49세',76.9],['50–59세',66.1],['60–69세',49.8],['70세 이상',33.7]],'국민건강영양조사 2008–2011 분석 · Eye 2017',ptosis,'같은 국내 연구의 오른눈 기준입니다. 검사에서 눈꺼풀의 움직임이 12mm 이상으로 측정된 비율입니다.',100)],
+ 'care-entropion':[chart('연령별 퇴행성 안검내반 유병률','%',[['60–69세',0.9],['70–79세',2.1],['80세 이상',7.6]],'Damasceno 등 · Ophthalmic Plast Reconstr Surg 2011',entropion,'브라질 60세 이상 24,565명을 조사한 연구의 아래눈꺼풀 퇴행성 안검내반 자료입니다.',10),chart('성별 퇴행성 안검내반 유병률','%',[['남성',1.9],['여성',2.4]],'Damasceno 등 · Ophthalmic Plast Reconstr Surg 2011',entropion,'같은 브라질 60세 이상 대상 연구에서 남성과 여성 각각을 기준으로 조사한 비율입니다.',3)],
  'care-oculoplastic':[chart('연령별 안검하수 유병률','%',[['40–49세',5.4],['50–59세',11.6],['60–69세',19.8],['70세 이상',32.8]],'국민건강영양조사 2008–2011 분석 · Eye 2017',ptosis,'국내 40세 이상 연구의 퇴행성 안검하수 기준입니다. 모든 안성형 질환의 비율이 아닙니다.',40),chart('퇴행성 안검내반 유병률','%',[['남성',1.9],['여성',2.4]],'Damasceno 등 · Ophthalmic Plast Reconstr Surg 2011','https://pubmed.ncbi.nlm.nih.gov/21415800/','브라질 고령자 24,565명 대상 연구입니다. 국내 통계나 모든 유형의 안검내반 비율을 뜻하지 않습니다.',3)],
  'care-exam':[chart('검진 연구에서 확인된 안검하수 유병률','%',[['40–49세',5.4],['50–59세',11.6],['60–69세',19.8],['70세 이상',32.8]],'국민건강영양조사 2008–2011 분석 · Eye 2017',ptosis,'안검하수에 한정한 국내 40세 이상 자료입니다. 안종합검진의 이상 소견 비율을 뜻하지 않습니다.',40),chart('안구건조증의 증상과 진단 경험','%',[['진단 경험',8],['증상 경험',14.4]],'국민건강영양조사 2010–2011 분석 · AJO 2014',dry,'국내 성인 표본에서 확인한 서로 다른 지표입니다. 두 집단은 겹칠 수 있습니다.',20)]
  };
