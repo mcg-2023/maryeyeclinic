@@ -9,7 +9,7 @@
  body #equipment .equipment-intro{font-size:12px;line-height:1.5;margin-top:7px}
  body #equipment .equipment-accordion{flex:none;min-height:0;height:auto;gap:8px;flex-direction:column}
  body #equipment .equipment-tile{flex:none;height:44px;min-height:0;border-radius:12px;transition:height 220ms ease,background-color 220ms ease}
- body #equipment .equipment-tile.is-active{display:flex;flex-direction:column;flex:none;height:clamp(360px,43svh,400px);min-height:0;gap:0}
+ body #equipment .equipment-tile.is-active{display:flex;flex-direction:column;flex:none;height:clamp(360px,43svh,400px);min-height:0;gap:0;transition:height 220ms ease,background-color 220ms ease}
  body #equipment .equipment-tile-toggle{height:100%;min-height:0;padding:8px 14px;gap:10px;align-items:center;justify-content:space-between}
  body #equipment .equipment-tile-name{font-size:14px;line-height:1.25;letter-spacing:-.035em}
  body #equipment .equipment-tile-icon{width:23px;height:23px;font-size:18px;margin:0;flex:0 0 23px}
@@ -28,7 +28,7 @@
 }
 
 @media(prefers-reduced-motion:reduce){
- body #equipment .equipment-tile{transition:none}
+ body #equipment .equipment-tile,body #equipment .equipment-tile.is-active{transition:none}
 }
 
 /* Keep the mobile doctor introduction stacked, with the full biography above the portrait. */
