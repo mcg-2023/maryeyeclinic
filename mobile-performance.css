@@ -30,3 +30,13 @@
  0%,100%{transform:translate3d(18%,0,0)}
  50%{transform:translate3d(82%,0,0)}
 }
+/* Keep the mission text on its own layer while the native cover enters. */
+@media(max-width:1023px) and (prefers-reduced-motion:no-preference),(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .screen-scroll-home .cover-enabled .mission-copy{
+  transform:translate3d(0,20px,0);
+  will-change:opacity,transform;
+ }
+ .screen-scroll-home .cover-enabled .mission-copy-visible .mission-copy{
+  transform:translate3d(0,0,0);
+ }
+}

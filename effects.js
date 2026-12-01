@@ -511,6 +511,32 @@
   history.before(stage);stage.append(history,sheet);sheet.append(...following);
   const touchLayout=matchMedia('(max-width:1023px), (hover:none) and (pointer:coarse)');
   let frame=null,scrollFrame=null,geometry=null,lastOffset=null,lastVisible=null,lastDrift=null,lastYears=null,lastWidth=window.innerWidth,stableViewport=window.innerHeight,lastHistoryHeight=null;
+  let coverAnimation=null,coverMode='script',coverKey='';
+  function configureCover({ready,viewport,start,extra}){
+   const key=[ready,touchLayout.matches,viewport,start,extra].join(':');
+   if(coverKey===key)return;
+   coverKey=key;coverAnimation?.cancel();coverAnimation=null;coverMode=ready?'script':'static';
+   sheet.style.marginTop='';sheet.style.transform='';
+   if(ready&&touchLayout.matches){
+    // Native scroll timelines stay in sync with touch momentum, even when the
+    // main thread is busy. Keep exactly the same hold and rise as the PC cover.
+    if(typeof ScrollTimeline==='function'&&CSS.supports('animation-range-start','1px')){
+     try{
+      const hold=viewport*(history.classList.contains('history-journey')?1.65:.25),end=extra+viewport;
+      coverAnimation=sheet.animate([
+       {transform:'translate3d(0,0,0)',offset:0},
+       {transform:'translate3d(0,'+hold+'px,0)',offset:hold/end},
+       {transform:'translate3d(0,'+extra+'px,0)',offset:1}
+      ],{timeline:new ScrollTimeline({source:document.scrollingElement||document.documentElement,axis:'block'}),rangeStart:start+'px',rangeEnd:(start+end)+'px',fill:'both',easing:'linear'});
+      coverMode='timeline';
+     }catch{coverAnimation?.cancel();coverAnimation=null;}
+    }
+    // Older phones use normal scrolling for the foreground sheet. Its final
+    // position and total section height are unchanged, without JS counter-scroll.
+    if(!coverAnimation){coverMode='native';sheet.style.marginTop=extra+'px';}
+   }
+   stage.dataset.coverMotion=coverMode;
+  }
   const update=()=>{
    if(!geometry)return;
    const {ready,viewport,start,historyHeight,extra}=geometry;
@@ -523,11 +549,11 @@
     if(lastDrift!==drift){history.style.setProperty('--history-drift',drift);lastDrift=drift;}
     if(lastYears!==years){history.classList.toggle('history-show-years',years);lastYears=years;}
    }
-   const offset=ready?Math.max(0,Math.min(extra,distance-progress*viewport)):0;
+   const offset=coverMode==='native'?extra:ready?Math.max(0,Math.min(extra,distance-progress*viewport)):0;
    const top=start+historyHeight-window.scrollY+offset;
    const visible=!ready||top<=viewport*.3;
    // Scroll frames only write composited properties; measurements happen on resize.
-   if(lastOffset!==offset){sheet.style.transform=ready?'translate3d(0,'+offset+'px,0)':'';lastOffset=offset;}
+   if((coverMode==='script'||coverMode==='static')&&lastOffset!==offset){sheet.style.transform=ready?'translate3d(0,'+offset+'px,0)':'';lastOffset=offset;}
    if(lastVisible!==visible){mission.classList.toggle('mission-copy-visible',visible);lastVisible=visible;}
   };
   const measure=()=>{
@@ -544,6 +570,7 @@
    stage.dataset.coverStop=String(start+historyHeight+extra+(sheetHeight-viewport)/2);
    const height=ready?(historyHeight+sheetHeight+extra)+'px':'';
    if(stage.style.height!==height)stage.style.height=height;
+   configureCover(geometry);
    lastOffset=null;lastVisible=null;lastDrift=null;lastYears=null;update();
   };
   const schedule=()=>{if(frame===null)frame=requestAnimationFrame(measure);};
@@ -563,6 +590,7 @@
   touchLayout.addEventListener('change',schedule);
   const resizeObserver=typeof ResizeObserver==='function'?new ResizeObserver(schedule):null;
   resizeObserver?.observe(history);resizeObserver?.observe(sheet);
+  const main=document.querySelector('main');if(main)resizeObserver?.observe(main);
   document.fonts?.ready.then(schedule);measure();
   cleanups.push(()=>{
    window.removeEventListener('scroll',scroll);window.removeEventListener('mission-scroll-tick',update);
@@ -571,6 +599,7 @@
    touchLayout.removeEventListener('change',schedule);
    if(frame!==null)cancelAnimationFrame(frame);
    if(scrollFrame!==null)cancelAnimationFrame(scrollFrame);
+   coverAnimation?.cancel();sheet.style.marginTop='';sheet.style.transform='';
    stage.before(history,...following);stage.remove();mission.classList.remove('mission-copy-visible');
   });
  }
