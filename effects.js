@@ -545,7 +545,8 @@
    const progress=Math.max(0,Math.min(1,(distance-viewport*.25-journey)/(viewport*1.95)));
    if(journey){
     const tour=ready?Math.min(1,distance/journey):0;
-    const drift=(-tour*viewport*1.2).toFixed(2)+'px',years=tour>=.5||!ready;
+    // Reveal the anniversary on the first deliberate scroll on touch layouts.
+    const drift=(-tour*viewport*1.2).toFixed(2)+'px',years=!ready||(touchLayout.matches?distance>=40:tour>=.5);
     if(lastDrift!==drift){history.style.setProperty('--history-drift',drift);lastDrift=drift;}
     if(lastYears!==years){history.classList.toggle('history-show-years',years);lastYears=years;}
    }
