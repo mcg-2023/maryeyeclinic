@@ -1,3 +1,11 @@
+/* Only the visible doctor button is a link on phones; desktop retains full-card clicks. */
+#doctors .doctor-card-cover{display:none}
+#doctors .doctor-more:focus-visible{outline:2px solid #ead0a6;outline-offset:4px}
+@media(min-width:701px){
+ #doctors .doctor-card{position:relative}
+ #doctors .doctor-card-cover{display:block;position:absolute;inset:0;z-index:5;border-radius:inherit}
+}
+/* Only the visible doctor button is a link on phones; desktop retains full-card clicks. */
 /* Give mobile equipment a full-width photo below its description. */
 @media(max-width:700px){
  body.screen-scroll-home{--home-mobile-space:calc(100svh - 142px - env(safe-area-inset-bottom,0px))}
@@ -39,6 +47,7 @@
  body #doctors.lifecare-ready .doctor-meta>.role{font-size:14px;line-height:1.35;letter-spacing:0;margin:0 0 5px;padding:0}
  body #doctors.lifecare-ready .doctor-meta>h3{font-size:34px;line-height:1.2;margin:0 0 10px;padding:0}
  body #doctors.lifecare-ready .doctor-meta>h3 small{font-size:16px;line-height:1.35;margin:0 0 0 8px;white-space:nowrap}
+ body #doctors .doctor-card .doctor-statement{display:none}
  body #doctors.lifecare-ready .doctor-card .doctor-meta>.doctor-statement{font-size:14px!important;line-height:1.5!important;margin:0 0 10px;padding:0}
  body #doctors.lifecare-ready .doctor-statement .statement-line{padding-bottom:0}
  body #doctors.lifecare-ready .doctor-statement .statement-line:nth-child(2){padding-bottom:6px}
@@ -49,7 +58,7 @@
  body #doctors.lifecare-ready .doctor-bio li{font-size:13px;line-height:1.45;font-weight:500;padding:5px 0;letter-spacing:-.035em;min-height:0;gap:9px}
  body #doctors.lifecare-ready .doctor-bio li+li{margin-top:0}
  body #doctors.lifecare-ready .doctor-bio li::before{content:'';flex:0 0 4px;width:4px;height:4px;align-self:flex-start;margin:.55em 0 0;top:auto;border-radius:50%;background:#dfbb7e;font-size:0;line-height:0}
- body #doctors.lifecare-ready .doctor-more{min-height:0;font-size:12px;line-height:1.4;margin-top:9px;padding:7px 16px}
+ body #doctors.lifecare-ready .doctor-more{min-height:44px;font-size:12px;line-height:1.4;margin-top:9px;padding:7px 16px}
  body #doctors.lifecare-ready .doctor-card .doctor-photo.original,
  body #doctors.lifecare-ready .doctor-card .doctor-photo.original.colleague-photo{grid-column:1;grid-row:2;position:relative;inset:auto;align-self:stretch;justify-self:center;width:100%!important;max-width:330px;height:100%!important;min-height:0;aspect-ratio:auto;margin:0;padding:0;overflow:hidden;background:none;border:0;border-radius:0;box-shadow:none;outline:0;clip-path:none}
  body #doctors.lifecare-ready .doctor-card .doctor-photo.original::before{display:none}
