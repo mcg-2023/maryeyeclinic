@@ -35,12 +35,12 @@
  body.screen-scroll-home #main .mission-copy h2{font-size:clamp(32px,8.5vw,38px)}
  body.screen-scroll-home #main .mission-copy .text-link{font-size:18px}
 
- body.screen-scroll-home #main #equipment .equipment-heading .eyebrow{font-size:11px}
- body.screen-scroll-home #main #equipment .equipment-heading h2{font-size:clamp(19px,5.2vw,24px)}
- body.screen-scroll-home #main #equipment .equipment-intro{font-size:14px;line-height:1.55}
- body.screen-scroll-home #main #equipment .equipment-tile-name{font-size:16px}
- body.screen-scroll-home #main #equipment .is-active .equipment-tile-detail h3{font-size:25px}
- body.screen-scroll-home #main #equipment .is-active .equipment-detail-copy{font-size:16px;line-height:1.5}
+ body.screen-scroll-home #main #equipment .equipment-heading .eyebrow{font-size:12px}
+ body.screen-scroll-home #main #equipment .equipment-heading h2{font-size:clamp(22px,5.8vw,28px);text-wrap:balance}
+ body.screen-scroll-home #main #equipment .equipment-intro{font-size:16px;line-height:1.6}
+ body.screen-scroll-home #main #equipment .equipment-tile-name{font-size:18px}
+ body.screen-scroll-home #main #equipment .is-active .equipment-tile-detail h3{font-size:28px}
+ body.screen-scroll-home #main #equipment .is-active .equipment-detail-copy{font-size:18px;line-height:1.55}
 
  body.screen-scroll-home #main #space .section-head h2{font-size:32px}
  body.screen-scroll-home #main #space .space-gallery-card>span{font-size:20px}
