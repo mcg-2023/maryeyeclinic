@@ -2,7 +2,7 @@
 @media(max-width:700px){
  body.screen-scroll-home #main .hero-copy .eyebrow{font-size:11px}
  body.screen-scroll-home #main .hero-copy h1{font-size:clamp(42px,11.7vw,54px)}
- body.screen-scroll-home #main .hero-intro{font-size:17.5px;line-height:1.65;max-width:min(290px,calc(100% - 44px))}
+ body.screen-scroll-home #main .hero-intro{font-size:17.5px;line-height:1.65;max-width:min(290px,calc(100% - 72px))}
 
  body.screen-scroll-home #main .section-head .eyebrow,
  body.screen-scroll-home #main .visit-heading .eyebrow{font-size:16px}
