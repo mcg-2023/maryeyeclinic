@@ -25,9 +25,20 @@ const SPACES=[
  ['렌즈실',null,''],
  ['상담실','facility-counseling-01-v1.webp','진료와 검사에 관한 상담을 나누는 공간입니다.']
 ];
+const SPACE_THUMBNAILS={
+ 'facility-reception-current-01-v1.webp':['space-reception-mobile',2000],
+ 'facility-treatment-01-v2.webp':['space-treatment-mobile',1600],
+ 'facility-inpatient-01-v1.webp':['space-inpatient-mobile',2000],
+ 'facility-recovery-01-v2.webp':['space-recovery-mobile',1800],
+ 'facility-counseling-01-v1.webp':['space-counseling-mobile',1800]
+};
+function spaceThumbnail(file,alt){
+ const source=SPACE_THUMBNAILS[file];
+ return img(file,alt,source?'srcset="assets/'+source[0]+'-800-v1.webp 800w, assets/'+source[0]+'-1200-v1.webp 1200w, assets/'+file+' '+source[1]+'w" sizes="(max-width:700px) calc(100vw - 44px), '+source[1]+'px"':'');
+}
 function spaceCards(){
  return SPACES.map(([title,file],index)=>file
-  ?'<a class="space-gallery-card" data-facility="'+index+'" aria-haspopup="dialog" aria-label="'+title+' 사진 크게 보기" href="#space"><div class="space-gallery-photo">'+img(file,'주례성모안과 '+title)+'</div><span>'+title+'</span></a>'
+  ?'<a class="space-gallery-card" data-facility="'+index+'" aria-haspopup="dialog" aria-label="'+title+' 사진 크게 보기" href="#space"><div class="space-gallery-photo">'+spaceThumbnail(file,'주례성모안과 '+title)+'</div><span>'+title+'</span></a>'
   :'<article class="space-gallery-card space-gallery-pending"><div class="space-gallery-photo"><div class="space-photo-pending"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+(title==='입원실'?'<path d="M10 46V22m0 16h44v14M10 46h44M17 38V27h14c5 0 8 4 8 11m0 0V25h8c4 0 7 3 7 7v6M10 52v-6"/>':'<ellipse cx="25" cy="32" rx="15" ry="20"/><path d="M34 14c10 0 20 8 20 18S44 50 34 50M24 19c-4 4-6 8-6 13"/>')+'</svg><p>사진 준비 중</p></div></div><span>'+title+'</span></article>').join('');
 }
 const NEI='https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/';
@@ -54,7 +65,12 @@ Object.assign(PAGES,{
 });
 Object.entries(PAGES).forEach(([route,p])=>{const group=MENU.findIndex(([,items])=>items.some(([,key])=>key===route));if(group>=0)p.group=group;});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img=(file,alt,extra='')=>{const tag='<img src="assets/'+file+'" alt="'+esc(alt)+'" loading="lazy" '+extra+'>';return ['image7.png','image18.png'].includes(file)?'<span class="photo-crop">'+tag+'</span>':tag;};
+const MOBILE_PROFILES={
+ 'doctor-lee-profile-v3.png':['doctor-lee-profile-mobile-720-v1.png',965],
+ 'doctor-yoo-profile-v3.png':['doctor-yoo-profile-mobile-720-v1.png',945],
+ 'doctor-song-profile-v3.png':['doctor-song-profile-mobile-720-v1.png',935]
+};
+const img=(file,alt,extra='')=>{const profile=MOBILE_PROFILES[file],responsive=profile?'srcset="assets/'+profile[0]+' 720w, assets/'+file+' '+profile[1]+'w" sizes="(max-width:360px) calc(100vw - 64px), (max-width:700px) 330px, '+profile[1]+'px" ':'';const tag='<img src="assets/'+file+'" alt="'+esc(alt)+'" loading="lazy" decoding="async" '+responsive+extra+'>';return ['image7.png','image18.png'].includes(file)?'<span class="photo-crop">'+tag+'</span>':tag;};
 const head=(en,title,aside='')=>'<div class="section-head"><div><p class="eyebrow">'+en+'</p><h2>'+title+'</h2></div>'+aside+'</div>';
 const homeDoctorBios={"유지명":["경상국립대학교 의과대학 안과학교실 주임교수","경상국립대학교병원 진료처장 · 안과과장","경상대학교 의과대학 명예교수","한국사시소아안과학회 회장 · 대한안과학회 제60대 회장"],"송도윤":["조선대학교 의학전문대학원 졸업","부산성모안과병원 전문의 · 성형안과 임상강사","국립경상대학교병원 안과교수(백내장·망막)","한국백내장굴절수술학회 · 영남망막학회 정회원"]};
 const doctorMore='<a class="doctor-more" href="'+link('about-doctors')+'">의료진 자세히 보기</a>';
