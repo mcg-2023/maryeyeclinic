@@ -323,11 +323,13 @@
     e.preventDefault();select(target,true);
    });
   });
-  track.addEventListener('mouseenter',()=>{hovered=true;resume();});track.addEventListener('mouseleave',()=>{hovered=false;resume();});
+  const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+  track.addEventListener('mouseenter',()=>{if(finePointer.matches){hovered=true;resume();}});track.addEventListener('mouseleave',()=>{hovered=false;resume();});
+  function pointerLayout(){hovered=false;resume();}
+  finePointer.addEventListener('change',pointerLayout);
   document.addEventListener('visibilitychange',resume);
   mobile.addEventListener('change',progressLayout);
   motion.addEventListener?.('change',()=>{lastAnimation?.cancel();resume();});
-  const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
   let lightFrame=null,lightPoint=null;
   track.addEventListener('pointermove',event=>{
    if(motion.matches||!finePointer.matches)return;
@@ -367,7 +369,7 @@
   entryObserver.observe(track);
   progressLayout();
   select(0);
-  cleanups.push(()=>{entryObserver.disconnect();progressResize?.disconnect();mobile.removeEventListener('change',progressLayout);root.classList.remove('doctor-entry-pending');stop();lastAnimation?.cancel();});
+  cleanups.push(()=>{entryObserver.disconnect();progressResize?.disconnect();mobile.removeEventListener('change',progressLayout);finePointer.removeEventListener('change',pointerLayout);root.classList.remove('doctor-entry-pending');stop();lastAnimation?.cancel();});
  }
  function initHeader(){
   const header=document.querySelector('.header'),menu=document.getElementById('mega'),nav=document.getElementById('nav'),toggle=document.getElementById('menu-toggle');
@@ -599,9 +601,10 @@
   });
  }
  function initViewportMotion(){
-  if(!document.querySelector('.hero.hero-video')||typeof IntersectionObserver!=='function')return;
+  if(typeof IntersectionObserver!=='function')return;
   const mobile=matchMedia('(max-width:1023px), (hover:none) and (pointer:coarse)');
-  const targets=[...document.querySelectorAll('#history,#promise,.mission-cover-sheet,.footer')];
+  const targets=[...document.querySelectorAll('#history,#promise,.mission-cover-sheet,.footer,.sub-visual,.pr-check-photo,.philosophy-highlight')];
+  if(!targets.length)return;
   let observer=null;
   function setup(){
    observer?.disconnect();observer=null;
@@ -622,6 +625,7 @@
  safe(initMissionCover);
  safe(initDoctors);safe(initReveal);safe(initCount);safe(initDoctorDetailMotion);safe(initHistoryMotion);
  safe(initViewportMotion);
- window.addEventListener('pagehide',()=>cleanups.forEach(fn=>fn()));
+ // BFCache freezes the page itself; retain its sections and observers for Back/Forward.
+ window.addEventListener('pagehide',event=>{if(!event.persisted)cleanups.forEach(fn=>fn());});
 })();
 

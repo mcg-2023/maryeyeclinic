@@ -2,12 +2,14 @@
  'use strict';
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const desktop=matchMedia('(min-width:1024px) and (min-height:650px)');
+ const nativeTouch=matchMedia('(max-width:1023px), (hover:none) and (pointer:coarse)');
  const main=document.querySelector('main'),home=!!document.querySelector('.hero');
  let instance=null,lockedUntil=0,lastWheel=0,wheelTotal=0,transitionFrame=null;
  if(home)document.body.classList.add('screen-scroll-home');
  function setup(){
   instance?.destroy();instance=null;
-  if(reduced.matches||(home&&desktop.matches)||typeof window.Lenis!=='function')return;
+  // Touch already scrolls natively; avoid an idle RAF loop and blocking touch listeners.
+  if(reduced.matches||nativeTouch.matches||(home&&desktop.matches)||typeof window.Lenis!=='function')return;
   instance=new Lenis({autoRaf:true,lerp:.11,smoothWheel:true,syncTouch:false,anchors:{offset:-100},prevent:node=>node.tagName==='DIALOG'||node.closest?.('dialog,[data-lenis-prevent],.content-tablist,.equipment-track')});
  }
  function panels(){return [...main.children].flatMap(el=>el.classList.contains('mission-cover-stage')?[...el.querySelectorAll('#history,#promise')]:el.tagName==='SECTION'?[el]:[]).concat(document.querySelector('footer')||[]);}
@@ -113,7 +115,7 @@
   wheelTotal=0;
   const target=list[index+direction];if(target)go(target);
  },{passive:false,capture:true});
- setup();reduced.addEventListener('change',setup);desktop.addEventListener('change',setup);
+ setup();reduced.addEventListener('change',setup);desktop.addEventListener('change',setup);nativeTouch.addEventListener('change',setup);
  window.addEventListener('pagehide',()=>{cancelCover();instance?.destroy();instance=null;if(transitionFrame!==null)cancelAnimationFrame(transitionFrame);});
  window.addEventListener('pageshow',event=>{if(event.persisted)setup();});
 })();

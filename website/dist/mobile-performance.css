@@ -1,11 +1,11 @@
-/* Pause only offscreen home decorations; their original animation resumes nearby. */
+/* Pause offscreen decorations on mobile; their original animation resumes nearby. */
 @media(max-width:1023px),(hover:none) and (pointer:coarse){
- .screen-scroll-home .motion-offscreen,
- .screen-scroll-home .motion-offscreen::before,
- .screen-scroll-home .motion-offscreen::after,
- .screen-scroll-home .motion-offscreen *,
- .screen-scroll-home .motion-offscreen *::before,
- .screen-scroll-home .motion-offscreen *::after{
+ .motion-offscreen,
+ .motion-offscreen::before,
+ .motion-offscreen::after,
+ .motion-offscreen *,
+ .motion-offscreen *::before,
+ .motion-offscreen *::after{
   animation-play-state:paused!important;
   will-change:auto!important;
  }

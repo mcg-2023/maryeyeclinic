@@ -15,6 +15,14 @@ for(const r of ROUTES){
   if(ref.startsWith('assets/')){used.add(ref);images++;}else links++;
  }
  for(const m of html.matchAll(/<img\b[^>]*>/g))assert(/\balt="[^"]+"/.test(m[0]),file+' image lacks alt');
+ for(const m of html.matchAll(/\bsrcset="([^"]+)"/g)){
+  for(const candidate of m[1].split(',')){
+   const ref=candidate.trim().split(/\s+/)[0];
+   if(!ref.startsWith('assets/'))continue;
+   assert(fs.existsSync(path.join('dist',ref)),file+' has missing responsive image '+ref);
+   used.add(ref);images++;
+  }
+ }
  if(categoryData[r]){
   const issue=html.match(/<section\b[^>]*id="issue"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
   assert(/\buc-stat-chart\b|\bclinic-surgery-chart\b/.test(issue),file+' Issue section must include a statistical chart');
