@@ -1,7 +1,7 @@
 (function(root,factory){if(typeof module!=='undefined')module.exports=factory;else root.ClinicSubVisual=factory;})(typeof window!=='undefined'?window:this,function(key){
  const data=typeof module!=='undefined'?require('./category-data.js'):window.ClinicCategoryData;
  const info={
- 'online-consultation':['Online Consultation','facility-reception-01.jpg','주례성모안과 상담 안내 공간'],
+ 'online-consultation':['Online Consultation','clinic-interior-symbol-metal-v3.webp','주례성모안과 상담 안내 공간'],
  'customer-center':['Q&A','facility-reception-01.jpg','주례성모안과 접수 및 안내 공간'],
  'about-greeting':['Greetings','facility-consultation-01.jpg','주례성모안과 진료 공간'],
  'about-doctors':['Our Doctors','facility-consultation-02.jpg','주례성모안과 원내 상담 공간'],
