@@ -485,6 +485,53 @@
    document.querySelectorAll('[data-equipment]').forEach(b=>b.addEventListener('click',()=>api.select((api.index()+Number(b.dataset.equipment)+api.length)%api.length,{scroll:true})));
   }
  });
+ function initHistoryImages(){
+  const history=document.getElementById('history');
+  if(!history)return;
+  const images=[...history.querySelectorAll('.history-memory img')];
+  if(!images.length)return;
+  const desktop=matchMedia('(min-width:701px)'),prepared=new Set(),listeners=[];
+  let observer=null;
+  function prepare(image){
+   if(prepared.has(image))return;
+   prepared.add(image);
+   let retried=false;
+   function retry(){
+    if(retried)return;
+    retried=true;
+    const url=new URL(image.currentSrc||image.src,document.baseURI);
+    url.searchParams.set('history-retry','1');
+    // Retry the same selected photograph, including a responsive profile source.
+    image.removeAttribute('srcset');image.removeAttribute('sizes');
+    image.src=url.href;
+    image.decode?.().catch(()=>{});
+   }
+   image.addEventListener('error',retry,{once:true});
+   listeners.push(()=>image.removeEventListener('error',retry));
+   image.loading='eager';
+   if(image.complete&&!image.naturalWidth)retry();
+   image.decode?.().catch(()=>{});
+  }
+  function setup(){
+   observer?.disconnect();observer=null;
+   if(!desktop.matches)return;
+   // These four capsules appear in the first scene. Decode them before scrolling
+   // transforms bring them onscreen; hidden mobile capsules keep native lazy loading.
+   [0,1,3,4].forEach(index=>{if(images[index])prepare(images[index]);});
+   const pending=images.filter(image=>!prepared.has(image));
+   if(typeof IntersectionObserver!=='function'){pending.forEach(prepare);return;}
+   const preloader=new IntersectionObserver(entries=>{
+    if(!desktop.matches||observer!==preloader)return;
+    entries.forEach(entry=>{
+     if(!entry.isIntersecting)return;
+     prepare(entry.target.querySelector('img'));preloader.unobserve(entry.target);
+    });
+   },{rootMargin:'1600px 0px'});
+   observer=preloader;pending.forEach(image=>preloader.observe(image.parentElement));
+  }
+  desktop.addEventListener('change',setup);setup();
+  cleanups.push(()=>{observer?.disconnect();desktop.removeEventListener('change',setup);listeners.forEach(remove=>remove());});
+ }
  function initHistoryMotion(){
   const section=document.getElementById('history');
   if(!section||!section.querySelector('.capsule-stage')||motion.matches||typeof IntersectionObserver!=='function')return;
@@ -622,7 +669,7 @@
   document.addEventListener('visibilitychange',visibility);setup();
   cleanups.push(()=>{observer?.disconnect();mobile.removeEventListener('change',setup);motion.removeEventListener('change',setup);document.removeEventListener('visibilitychange',visibility);targets.forEach(el=>el.classList.remove('motion-offscreen'));});
  }
- safe(initMissionCover);
+ safe(initHistoryImages);safe(initMissionCover);
  safe(initDoctors);safe(initReveal);safe(initCount);safe(initDoctorDetailMotion);safe(initHistoryMotion);
  safe(initViewportMotion);
  // BFCache freezes the page itself; retain its sections and observers for Back/Forward.
