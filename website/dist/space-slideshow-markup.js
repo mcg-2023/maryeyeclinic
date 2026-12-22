@@ -12,10 +12,10 @@
  const first=photos[0];
  const arrow=direction=>'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="'+(direction==='prev'?'M25 16H7m8-8-8 8 8 8':'M7 16h18m-8-8 8 8-8 8')+'"/></svg>';
  const tabs=rooms.map((room,index)=>'<button type="button" role="tab" id="space-room-'+index+'" aria-controls="space-slideshow-viewport" aria-selected="'+(index===0)+'" tabindex="'+(index===0?'0':'-1')+'" data-space-room="'+index+'">'+esc(room.title)+'</button>').join('');
- return '<div class="space-slideshow" data-space-slideshow aria-roledescription="슬라이드쇼" aria-label="주례성모안과 원내 둘러보기">'+
+ return '<div class="space-slideshow" data-space-slideshow aria-roledescription="캐러셀" aria-label="주례성모안과 원내 둘러보기">'+
   '<div class="space-slideshow-tabs" role="tablist" aria-label="병원 공간 선택" data-space-controls hidden>'+tabs+'</div>'+
   '<div class="space-slideshow-stage" id="space-slideshow-viewport" role="tabpanel" tabindex="0" aria-labelledby="space-room-0">'+
-   '<div class="space-slideshow-track">'+[-1,0,1].map(slot=>'<div class="space-slideshow-slide" data-space-slot="'+slot+'" aria-hidden="'+(slot!==0)+'">'+(slot===0?'<img src="'+esc(first.src)+'" alt="'+esc(first.alt)+'" loading="lazy" decoding="async" draggable="false">':'')+'</div>').join('')+'</div>'+
+   '<div class="space-slideshow-track">'+[-2,-1,0,1,2].map(slot=>'<div class="space-slideshow-slide" data-space-slot="'+slot+'" data-space-position="'+slot+'" aria-hidden="'+(slot!==0)+'">'+(slot===0?'<img src="'+esc(first.src)+'" alt="'+esc(first.alt)+'" loading="lazy" decoding="async" draggable="false">':'')+'</div>').join('')+'</div>'+
    '<p class="space-slideshow-feedback" role="status" hidden></p>'+
   '</div>'+
   '<div class="space-slideshow-bottom"><div class="space-slideshow-caption"><h3 data-space-title>'+esc(first.title)+'</h3><p data-space-description>'+esc(first.description)+'</p></div>'+
