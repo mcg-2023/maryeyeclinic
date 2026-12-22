@@ -5,6 +5,14 @@ body.screen-scroll-home .care-showcase .care-comparison img[src*="refresh-202612
 /* Size the active tab's highlight between its left and right insets. */
 #care .care-service[aria-pressed="true"]::before,
 #care .care-service[aria-pressed="true"]::after{width:auto}
+/* The paired grid illustrations already contain the intended visual difference. */
+.unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]{background:#fbfaf7}
+.unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"] .ed-comparison-haze img{filter:none;transform:none}
+.unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"] .uc-effect-overlay{display:none}
+@media(max-width:700px){
+ .unified-category[data-eye-page="retina-amd"] .uc-vision .ed-comparison-labels{top:10px;inset-inline:12px}
+ .unified-category[data-eye-page="retina-amd"] .uc-vision .ed-comparison-labels span{font-size:12px;padding:6px 9px}
+}
 /* Keep the full new cause photographs visible in the mobile cards. */
 @media(max-width:700px){
  .unified-category .uc-cause-photo{aspect-ratio:4/3;height:auto}
