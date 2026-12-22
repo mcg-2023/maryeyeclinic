@@ -7,6 +7,8 @@ body.screen-scroll-home .care-showcase .care-comparison img[src*="refresh-202612
 #care .care-service[aria-pressed="true"]::after{width:auto}
 /* The paired grid illustrations already contain the intended visual difference. */
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]{background:#fbfaf7}
+/* Overlay the brand-brown frame without changing the comparison's dimensions. */
+.unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]::after{content:'';position:absolute;inset:0;z-index:3;border:2px solid #a68b62;border-radius:inherit;pointer-events:none}
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]>img,
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"] .ed-comparison-haze img{transform:scale(1.19);transform-origin:50% 50%}
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"] .ed-comparison-haze img{filter:none}
