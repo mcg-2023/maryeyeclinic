@@ -177,7 +177,8 @@
  .screen-scroll-home #visit .visit-info.visit-information{grid-template-rows:auto minmax(0,1fr) auto}
 }
 @media(min-width:1024px) and (min-height:900px){
- .screen-scroll-home #visit .visit-grid{max-height:680px}
+ .screen-scroll-home #visit.section.wrap{height:auto;min-height:0}
+ .screen-scroll-home #visit .visit-grid{flex:none;height:680px;max-height:680px}
  .screen-scroll-home #visit .visit-information .phone-large{font-size:55px}
  .screen-scroll-home #visit .visit-information .visit-info-heading h3{font-size:29.7px}
  #visit .visit-information .hours dt{font-size:22px}
