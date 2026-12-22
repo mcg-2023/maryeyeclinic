@@ -12,7 +12,7 @@
  const photoWide=matchMedia('(min-width:701px)');
  const mobile=matchMedia('(max-width:700px)');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- const imageFor=data=>data.desktopImage?(photoWide.matches?data.desktopImage:data.image):!wide.matches&&data.image.includes('care-pediatric-')?'assets/care-pediatric-mobile-v6.webp':wide.matches?data.image.replace('-wide-v2.webp','-compact-v3.webp').replace('-wide-v5.webp','-compact-v5.webp'):data.image;
+ const imageFor=data=>data.desktopImage?(photoWide.matches?data.desktopImage:data.image):data.image;
  const ready=new Map();let request=0,active=-1,desired=0,warmRun=0,mobileLayer=null,mobileFade=null;
  const waiting=[];let decoding=0;
  function drainImages(){

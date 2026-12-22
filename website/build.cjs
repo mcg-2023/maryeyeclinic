@@ -14,7 +14,10 @@ template=template.replace('<nav id="nav" aria-label="주 메뉴"></nav>','<nav i
 for(const key of ROUTES){
  const file=key?key+'.html':'index.html',title=titleFor(key);
  let html=template.replace(/<main id="main" tabindex="-1">[\s\S]*?<\/main>/,'<main id="main" tabindex="-1">'+renderPage(key)+'</main>');
- if(!key)html=html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',meta=>meta+'<script data-home-reload>'+fs.readFileSync('dist/home-reload.js','utf8')+'</script>');
+ if(!key){
+  html=html.replace('<meta name="viewport" content="width=device-width,initial-scale=1">',meta=>meta+'<script data-home-reload>'+fs.readFileSync('dist/home-reload.js','utf8')+'</script>');
+  html=html.replace('<script src="app.js" defer>','<script src="hero-slideshow-markup.js" defer></script><script src="space-slideshow-markup.js" defer></script><script src="app.js" defer>');
+ }
  if(key){
   html=html.replace('<body>','<body class="subpage">');
   let assets='<script src="oculoplastic-data.js" defer></script><script src="category-data.js" defer></script><script src="sub-visual.js" defer></script>';
@@ -33,8 +36,9 @@ for(const key of ROUTES){
  if(key==='interest'){html=html.replace(/<script src="information\.js[^"]*" defer><\/script>/, '<script>'+fs.readFileSync('dist/information.js','utf8')+'</script>');}
  html=html.replace('<link rel="stylesheet" href="november-refinements.css">','');
  html=html.replace('</head>','<link rel="stylesheet" href="november-refinements.css"><link rel="stylesheet" href="mobile-refinements.css"><link rel="stylesheet" href="history-mobile-layout-v2.css"><link rel="stylesheet" href="history-collage-v3.css"><link rel="stylesheet" href="final-review.css"><link rel="stylesheet" href="clinic-chart.css"><link rel="stylesheet" href="november-pdf-revisions.css"></head>');
- if(!key)html=html.replace('</head>','<link rel="stylesheet" href="care-mobile-transition.css"><link rel="stylesheet" href="mobile-home-fit.css"><link rel="stylesheet" href="mobile-hero-portrait.css"><link rel="stylesheet" href="mobile-home-typography.css"></head>');
+ if(!key)html=html.replace('</head>','<link rel="stylesheet" href="care-mobile-transition.css"><link rel="stylesheet" href="mobile-home-fit.css"><link rel="stylesheet" href="mobile-hero-portrait.css"><link rel="stylesheet" href="mobile-home-typography.css"><link rel="stylesheet" href="hero-slideshow.css"><link rel="stylesheet" href="space-slideshow.css"><script src="hero-slideshow.js" defer></script><script src="space-slideshow.js" defer></script></head>');
  html=html.replace('</head>','<link rel="stylesheet" href="mobile-performance.css"></head>');
+ html=html.replace('</head>','<link rel="stylesheet" href="brand-refresh.css"></head>');
  html=html.replace(/\b(src|href)="([^"?#]+\.(?:js|css))"/g,(attribute,name,file)=>{
   if(/^(?:https?:)?\/\//.test(file))return attribute;
   const asset=path.join(__dirname,'dist',file);
