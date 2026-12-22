@@ -7,8 +7,8 @@ body.screen-scroll-home .care-showcase .care-comparison img[src*="refresh-202612
 #care .care-service[aria-pressed="true"]::after{width:auto}
 /* The paired grid illustrations already contain the intended visual difference. */
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]{background:#fbfaf7}
-/* Overlay the brand-brown frame without changing the comparison's dimensions. */
-.unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]::after{content:'';position:absolute;inset:0;z-index:3;border:2px solid #a68b62;border-radius:inherit;pointer-events:none}
+/* A soft brown-to-champagne rim leaves the comparison dimensions unchanged. */
+.unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]::after{content:'';position:absolute;inset:0;z-index:3;box-sizing:border-box;padding:2px;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,#6b503b 0%,#a28660 22%,#d6c4a2 43%,#8b6c4c 65%,#b29870 83%,#6b503b 100%);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"]>img,
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"] .ed-comparison-haze img{transform:scale(1.19);transform-origin:50% 50%}
 .unified-category[data-eye-page="retina-amd"] .uc-vision[data-effect="amsler"] .ed-comparison-haze img{filter:none}
