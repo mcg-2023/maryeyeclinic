@@ -17,7 +17,7 @@
  if(key==='pediatric-strabismus')item[2]='교재 위에 놓인 둥근 안경';
  if(key==='pediatric-exam')item[2]='시력검사용 검사테와 여러 도수의 렌즈';
  if(key==='care-ptosis')item[2]='거울로 눈가를 살펴보는 중년 여성';
- if(key==='care-entropion')item[2]='안경을 벗고 손으로 한쪽 눈을 감싼 여성';
+ if(key==='care-entropion')item[2]='옆을 바라보는 여성의 눈꺼풀과 속눈썹';
  if(key==='cataract')item[2]='밝은 창가에서 책을 펴고 마주 보며 대화하는 노부부';
  if(key==='presbyopia')item[2]='안경을 살짝 내리고 스마트폰 화면을 살펴보는 중년 여성';
  if(key==='lens')item[2]='공원에서 어깨를 감싸고 먼 곳을 함께 바라보는 노부부';
