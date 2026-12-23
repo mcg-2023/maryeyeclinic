@@ -16,17 +16,6 @@
  'care-exam':{title:'안종합검진',en:'Comprehensive Eye Examination',hero:'hero-refresh-care-exam-v2.webp',aboutImage:'facility-examination-01.jpg',aboutComparison:false,aboutImageAlt:"주례성모안과 원내 검사 장비실",scene:'facility-waiting-01.jpg',effect:'haze',highlight:'시력 수치와 함께 눈 안팎의 건강 상태를 확인합니다.',about:['시력과 굴절 상태만으로 모든 눈 질환을 알 수는 없습니다.','각막·수정체·망막·시신경 등 눈의 여러 부위를 살펴봅니다.','나이·증상·가족력에 따라 필요한 검사를 선택합니다.','검사 결과와 생활 습관을 바탕으로 관리 계획을 상담합니다.'],issue:["눈 질환은 잘 보이더라도 진행할 수 있어","증상과 가족력, 당뇨 등 건강 상태를 함께 확인합니다.","필요에 따라 산동검사를 진행하며, 검사 후에는","일시적으로 눈이 부시거나 가까운 글씨가 흐릴 수 있습니다."],emphasis:'눈 건강 검진은 증상뿐 아니라 개인의 위험요인을 함께 살피는 과정입니다.',graphics:[['시력과 눈 건강','시력·굴절','눈 앞쪽 검사','망막·시신경 확인'],['개인별 검사 계획','증상·병력 확인','필요한 검사 선택','결과·검진 간격 상담']],causes:[['나이와 눈의 변화','연령에 따라 살펴야 할 눈 건강 요인이 달라집니다.','topic-care-exam-cause-1-v2.webp'],['전신 질환·가족력','당뇨나 가족력 등 개인별 위험요인을 확인합니다.','topic-care-exam-cause-2-v2.webp'],['생활환경','기존 눈 질환과 렌즈 사용 여부, 과거 수술 경험 등을 함께 확인합니다.','topic-care-exam-cause-3-v2.webp']],checkImage:'topic-care-exam-check-v2.webp',checks:['최근 시력이 변한 느낌입니다.','가족 중 녹내장이나 망막 질환이 있습니다.','당뇨나 고혈압이 있습니다.','눈 통증·충혈·건조감이 반복됩니다.','기존 눈 질환이나 수술 이력이 있습니다.','증상 없이 눈 건강을 확인하고 싶습니다.'],source:[['미국 국립안연구소 · 산동 안검사','https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam']]}
  };
  Object.assign(data,typeof module!=='undefined'?require('./oculoplastic-data.js'):window.ClinicOculoplasticData||{});
- const refresh=typeof module!=='undefined'?require('./image-refresh-data.js'):window.ClinicImageRefreshData||{files:{},categories:{}};
- Object.entries(data).forEach(([key,page])=>{
-  ['hero','aboutImage','scene','checkImage'].forEach(property=>{if(refresh.files[page[property]])page[property]=refresh.files[page[property]];});
-  page.causes=page.causes.map(cause=>[cause[0],cause[1],refresh.files[cause[2]]||cause[2]]);
-  const booking=page.bookingImage||'booking-'+key+'-v1.webp';
-  if(refresh.files[booking])page.bookingImage=refresh.files[booking];
-  const own=refresh.categories[key]||{};
-  ['hero','aboutImage','scene','checkImage','bookingImage'].forEach(property=>{if(own[property])page[property]=own[property];});
-  if(own.causes)page.causes=page.causes.map((cause,index)=>[cause[0],cause[1],own.causes[index]||cause[2]]);
-  if(page.aboutImage.startsWith('refresh-20261222-'))page.aboutImageAlt=page.title+' 이해를 돕는 설명 이미지';
- });
  data['retina-amd'].heroAlt='암슬러 격자판을 활용한 황반변성 안내 이미지';
  return data;
 });

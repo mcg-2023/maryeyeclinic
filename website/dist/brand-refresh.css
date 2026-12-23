@@ -1,7 +1,5 @@
 /* Neutralize the warm studio cast while preserving the supplied portrait. */
 body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neutral{filter:saturate(.78)}
-/* New photographs are composed for the frame without the old photo-specific zoom. */
-body.screen-scroll-home .care-showcase .care-comparison img[src*="refresh-20261222-care-"]{object-fit:cover!important;object-position:50% 38%!important;transform:none!important}
 /* Size the active tab's highlight between its left and right insets. */
 #care .care-service[aria-pressed="true"]::before,
 #care .care-service[aria-pressed="true"]::after{width:auto}
@@ -19,10 +17,6 @@ body.screen-scroll-home .care-showcase .care-comparison img[src*="refresh-202612
 }
 @media(max-width:360px){
  .unified-category[data-eye-page="retina-amd"] .uc-vision .ed-comparison-labels{inset-inline:8px}
-}
-/* Keep the full new cause photographs visible in the mobile cards. */
-@media(max-width:700px){
- .unified-category .uc-cause-photo{aspect-ratio:4/3;height:auto}
 }
 /* Reserve room for the fixed quick menu beside the horizontal card strip. */
 @media(min-width:1101px) and (max-width:1680px){
