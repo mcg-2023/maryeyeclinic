@@ -7,7 +7,7 @@
     "lens": "hero-lens-park-v1.webp",
     "retina-amd": "hero-retina-amd-v1.webp",
     "retina-diabetes": "hero-retina-diabetes-v1.webp",
-    "retina-detachment": "hero-retina-detachment-v1.webp",
+    "retina-detachment": "hero-retina-detachment-v2.webp",
     "retina-glaucoma": "hero-retina-glaucoma-v1.webp",
     "pediatric-strabismus": "refresh-20261222-hero-pediatric-strabismus.webp",
     "pediatric-dream": "refresh-20261222-hero-pediatric-dream.webp",
