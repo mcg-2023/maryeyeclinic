@@ -1,10 +1,10 @@
-/* New AI photographs are restricted to subpage header images. */
+/* Photo overrides are restricted to subpage headers. */
 (function(root,factory){if(typeof module!=='undefined')module.exports=factory();else root.ClinicImageRefreshData=factory();})(typeof window!=='undefined'?window:this,function(){
  return {
   "categoryHeroes": {
     "cataract": "hero-cataract-couple-v1.webp",
-    "presbyopia": "refresh-20261222-hero-presbyopia.webp",
-    "lens": "refresh-20261222-hero-lens.webp",
+    "presbyopia": "hero-presbyopia-phone-v1.webp",
+    "lens": "hero-lens-park-v1.webp",
     "retina-amd": "refresh-20261222-hero-retina-amd.webp",
     "retina-diabetes": "refresh-20261222-hero-retina-diabetes.webp",
     "retina-detachment": "refresh-20261222-hero-retina-detachment.webp",
