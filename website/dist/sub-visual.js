@@ -15,6 +15,8 @@
  const refresh=typeof module!=='undefined'?require('./image-refresh-data.js'):window.ClinicImageRefreshData||{categoryHeroes:{},pageHeroes:{}};
  item[1]=refresh.categoryHeroes[key]||refresh.pageHeroes[key]||item[1];
  if(key==='cataract')item[2]='밝은 창가에서 책을 펴고 마주 보며 대화하는 노부부';
+ if(key==='presbyopia')item[2]='안경을 살짝 내리고 스마트폰 화면을 살펴보는 중년 여성';
+ if(key==='lens')item[2]='공원에서 어깨를 감싸고 먼 곳을 함께 바라보는 노부부';
  const copy={
  'online-consultation':['진료 전 궁금한 점을 남겨주세요','상담 내용은 비밀글로 보호되며, 관리자 확인 후 답변드립니다.'],
  'customer-center':['궁금한 점에 귀 기울이겠습니다','진료와 내원에 관한 질문부터 자주 묻는 안내까지, 편하게 확인해 보세요.'],
