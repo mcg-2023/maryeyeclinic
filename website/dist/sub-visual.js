@@ -14,6 +14,8 @@
  const p=data[key],item=p?[p.en,p.hero,p.heroAlt||p.title+' 진료 주제를 위한 이미지']:info[key];if(!item)return '';
  const refresh=typeof module!=='undefined'?require('./image-refresh-data.js'):window.ClinicImageRefreshData||{categoryHeroes:{},pageHeroes:{}};
  item[1]=refresh.categoryHeroes[key]||refresh.pageHeroes[key]||item[1];
+ if(key==='care-dry')item[2]='안경을 벗고 눈을 감은 채 눈가를 짚는 남성';
+ if(key==='care-exam')item[2]='검안기에 얼굴을 대고 눈 검사를 받는 모습';
  if(key==='pediatric-strabismus')item[2]='교재 위에 놓인 둥근 안경';
  if(key==='pediatric-exam')item[2]='시력검사용 검사테와 여러 도수의 렌즈';
  if(key==='care-ptosis')item[2]='거울로 눈가를 살펴보는 중년 여성';

@@ -33,6 +33,8 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 .sub-visual-photo img[src$="hero-pediatric-exam-v1.webp"]{object-position:30% 72%}
 .sub-visual-photo img[src$="hero-care-ptosis-v1.webp"]{object-position:50% 40%}
 .sub-visual-photo img[src$="hero-care-entropion-v2.webp"]{object-position:40% 40%}
+.sub-visual-photo img[src$="hero-care-dry-eye-v1.webp"]{object-position:50% 28%}
+.sub-visual-photo img[src$="hero-care-exam-check-v1.webp"]{object-position:50% 38%}
 .unified-category .dream-vision .ed-comparison.uc-vision{height:100%!important;aspect-ratio:auto!important;margin:0;border-radius:inherit}
 .dream-vision + .uc-comparison-note{margin-inline:var(--visual-gutter);text-align:center;text-wrap:balance}
 @media(min-width:701px){
