@@ -15,7 +15,7 @@
     "care-oculoplastic": "refresh-20261222-hero-care-oculoplastic.webp",
     "care-exam": "refresh-20261222-hero-care-exam.webp",
     "care-ptosis": "hero-care-ptosis-v1.webp",
-    "care-entropion": "hero-care-entropion-v1.webp"
+    "care-entropion": "hero-care-entropion-v2.webp"
   },
   "pageHeroes": {
     "interest": "refresh-20261222-journal-family.webp"
