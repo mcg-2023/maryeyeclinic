@@ -22,3 +22,4 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 @media(min-width:1101px) and (max-width:1680px){
  .unified-category .uc-cause-layout{box-sizing:border-box;padding-inline-end:64px}
 }
+.sub-visual-photo img[src$="hero-cataract-couple-v1.webp"]{object-position:50% 25%}

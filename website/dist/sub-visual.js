@@ -14,6 +14,7 @@
  const p=data[key],item=p?[p.en,p.hero,p.heroAlt||p.title+' 진료 주제를 위한 이미지']:info[key];if(!item)return '';
  const refresh=typeof module!=='undefined'?require('./image-refresh-data.js'):window.ClinicImageRefreshData||{categoryHeroes:{},pageHeroes:{}};
  item[1]=refresh.categoryHeroes[key]||refresh.pageHeroes[key]||item[1];
+ if(key==='cataract')item[2]='밝은 창가에서 책을 펴고 마주 보며 대화하는 노부부';
  const copy={
  'online-consultation':['진료 전 궁금한 점을 남겨주세요','상담 내용은 비밀글로 보호되며, 관리자 확인 후 답변드립니다.'],
  'customer-center':['궁금한 점에 귀 기울이겠습니다','진료와 내원에 관한 질문부터 자주 묻는 안내까지, 편하게 확인해 보세요.'],
