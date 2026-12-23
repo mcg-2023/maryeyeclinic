@@ -11,9 +11,9 @@
     "retina-glaucoma": "hero-retina-glaucoma-v1.webp",
     "pediatric-strabismus": "hero-pediatric-strabismus-v1.webp",
     "pediatric-exam": "hero-pediatric-exam-v1.webp",
-    "care-dry": "refresh-20261222-hero-care-dry.webp",
+    "care-dry": "hero-care-dry-eye-v1.webp",
     "care-oculoplastic": "refresh-20261222-hero-care-oculoplastic.webp",
-    "care-exam": "refresh-20261222-hero-care-exam.webp",
+    "care-exam": "hero-care-exam-check-v1.webp",
     "care-ptosis": "hero-care-ptosis-v1.webp",
     "care-entropion": "hero-care-entropion-v2.webp"
   },
