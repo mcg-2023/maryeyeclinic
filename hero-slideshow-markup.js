@@ -4,8 +4,8 @@
   {title:'안내데스크',file:'facility-reception-current-01-v1.webp',width:2000,height:1331,focus:'38% 47%',mobileFocus:'32% 50%',alt:'현재 주례성모안과 로고가 설치된 원내 안내데스크'},
   {title:'대기 공간',file:'facility-waiting-01.jpg',width:1920,height:1440,focus:'50% 54%',mobileFocus:'50% 50%',alt:'주례성모안과의 밝고 편안한 대기 공간'},
   {title:'의료진',file:'doctors-group-original-20261130-v1.webp',mobile:'doctors-group-mobile-20261130-v1.webp',width:2172,height:724,focus:'10% 50%',kind:'doctors',alt:'주례성모안과 유지명, 이정헌, 송도윤 원장 프로필'},
-  {title:'검사실',file:'facility-examination-01.jpg',width:1920,height:1246,focus:'55% 56%',mobileFocus:'54% 50%',alt:'주례성모안과의 눈 검사 장비와 검사실'},
-  {title:'진료실',file:'facility-treatment-01-v2.webp',width:1600,height:1132,focus:'50% 56%',mobileFocus:'48% 50%',alt:'주례성모안과의 진료실과 수술 장비'}
+  {title:'검사실',file:'facility-examination-01.jpg',width:1920,height:1246,focus:'55% 56%',mobileFocus:'66% 50%',kind:'room',alt:'주례성모안과의 눈 검사 장비와 검사실'},
+  {title:'진료실',file:'facility-treatment-01-v2.webp',width:1600,height:1132,focus:'50% 56%',mobileFocus:'40% 50%',kind:'room',alt:'주례성모안과의 진료실과 수술 장비'}
  ];
  const photo=slides.map((slide,index)=>{
   const first=index===0,source=slide.mobile?'<source media="(max-width:700px)" data-srcset="assets/'+slide.mobile+'">':'';
