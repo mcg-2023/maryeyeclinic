@@ -8,11 +8,10 @@
  const scene=section.querySelector('.care-scene'),softImage=section.querySelector('.care-scene-soft img');
  const before=section.querySelector('[data-care-before]'),note=section.querySelector('.care-simulation-note');
  const copy=section.querySelector('.care-active-copy'),link=section.querySelector('.care-active-link');
- const wide=matchMedia('(min-width:1024px)');
  const photoWide=matchMedia('(min-width:701px)');
  const mobile=matchMedia('(max-width:700px)');
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
- const imageFor=data=>data.desktopImage?(photoWide.matches?data.desktopImage:data.image):!wide.matches&&data.image.includes('care-pediatric-')?'assets/care-pediatric-mobile-v6.webp':wide.matches?data.image.replace('-wide-v2.webp','-compact-v3.webp').replace('-wide-v5.webp','-compact-v5.webp'):data.image;
+ const imageFor=data=>photoWide.matches&&data.desktopImage?data.desktopImage:data.image;
  const ready=new Map();let request=0,active=-1,desired=0,warmRun=0,mobileLayer=null,mobileFade=null;
  const waiting=[];let decoding=0;
  function drainImages(){
@@ -90,7 +89,7 @@
   comparison.dataset.mode=data.mode;
   if(caption)caption.textContent=data.title;if(copy)copy.textContent=data.copy;if(link){link.href=data.route;link.setAttribute('aria-label',data.title+' 진료 자세히 보기');}
   if(count)count.textContent=String(index+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0');
-  scene.src=src;scene.alt=photo?data.title+' 진료 관련 사진':'시야 변화를 비교하기 위한 병원 공간 사진';softImage.src=src;
+  scene.src=src;scene.alt=data.alt;softImage.src=src;
   before.textContent={vision:'흐릿한 시야 예시',presbyopia:'가까운 글씨 흐림 예시',cataract:'뿌연 시야 예시',macular:'중심 시야 변화 예시'}[data.mode]||'';
   if(note)note.hidden=photo;
   section.dataset.activeCare=String(index);
@@ -118,7 +117,6 @@
   worker();worker();
  };
  const refresh=()=>{clearMobileTransition();preload();select(desired);};
- wide.addEventListener('change',refresh);
  photoWide.addEventListener('change',refresh);
  addEventListener('resize',clearMobileTransition,{passive:true});
  reduced.addEventListener('change',()=>{if(reduced.matches)clearMobileTransition();});
