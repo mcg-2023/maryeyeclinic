@@ -1,4 +1,4 @@
-(function(root,factory){if(typeof module!=='undefined')module.exports=factory;else root.ClinicSubVisual=factory;})(typeof window!=='undefined'?window:this,function(key){
+(function(root,factory){if(typeof module!=='undefined')module.exports=factory;else root.ClinicSubVisual=factory;})(typeof window!=='undefined'?window:this,function(key,heroContent){
  const data=typeof module!=='undefined'?require('./category-data.js'):window.ClinicCategoryData;
  const info={
  'online-consultation':['Online Consultation','consultation-reception-natural-logo-v4.webp','주례성모안과 상담 안내 공간'],
@@ -14,6 +14,8 @@
  const p=data[key],item=p?[p.en,p.hero,p.heroAlt||p.title+' 진료 주제를 위한 이미지']:info[key];if(!item)return '';
  const refresh=typeof module!=='undefined'?require('./image-refresh-data.js'):window.ClinicImageRefreshData||{categoryHeroes:{},pageHeroes:{}};
  item[1]=refresh.categoryHeroes[key]||refresh.pageHeroes[key]||item[1];
+ if(key==='pediatric-strabismus')item[2]='교재 위에 놓인 둥근 안경';
+ if(key==='pediatric-exam')item[2]='시력검사용 검사테와 여러 도수의 렌즈';
  if(key==='cataract')item[2]='밝은 창가에서 책을 펴고 마주 보며 대화하는 노부부';
  if(key==='presbyopia')item[2]='안경을 살짝 내리고 스마트폰 화면을 살펴보는 중년 여성';
  if(key==='lens')item[2]='공원에서 어깨를 감싸고 먼 곳을 함께 바라보는 노부부';
@@ -48,7 +50,7 @@
  const titleUnits=[...item[0]].reduce((sum,char)=>sum+(/[ilj]/.test(char)?.3:/[mwMW]/.test(char)?.9:char===' '?.26:/[A-Z&]/.test(char)?.76:.56)-.055,0).toFixed(2);
  const title=`<span class="sub-visual-title-line" style="--title-units:${titleUnits}"><span class="sub-visual-accent">${item[0]}</span></span>`;
 
- const photo=['about-doctors','about-philosophy'].includes(key)?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`;
+ const photo=heroContent||(['about-doctors','about-philosophy'].includes(key)?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`);
  return `<section class="sub-visual" id="sub-visual" aria-label="${item[0]}"><div class="sub-visual-title"><h1>${title}</h1><div class="sub-visual-copy"><h2>${message[0]}</h2><p>${message[1]}</p></div></div>${photo}</section>`;
 });
 
