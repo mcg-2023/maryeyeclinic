@@ -502,10 +502,10 @@ body .footer::before,body .footer::after,.footer .footer-brand::before{content:n
 
 /* November 19: prepared image transitions and softer service navigation. */
 .care-showcase .care-comparison{--care-focus:50% 50%}
-.care-showcase[data-active-care="3"] .care-comparison{--care-focus:50% 80%}
-.care-showcase[data-active-care="4"] .care-comparison{--care-focus:50% 78%}
-.care-showcase[data-active-care="5"] .care-comparison{--care-focus:50% 80%}
-.care-showcase[data-active-care="6"] .care-comparison{--care-focus:50% 78%}
+.care-showcase[data-active-care="3"] .care-comparison{--care-focus:50% 85%}
+.care-showcase[data-active-care="4"] .care-comparison{--care-focus:50% 64%}
+.care-showcase[data-active-care="5"] .care-comparison{--care-focus:50% 30%}
+.care-showcase[data-active-care="6"] .care-comparison{--care-focus:50% 30%}
 .care-showcase .care-comparison .care-scene,.care-showcase .care-comparison .care-scene-soft img{object-position:var(--care-focus)}
 .care-showcase .care-comparison.care-transition-snapshot{position:absolute;inset:0;z-index:8;width:100%;height:100%!important;max-height:none;aspect-ratio:auto;pointer-events:none;margin:0;will-change:opacity}
 .care-services .care-service[aria-pressed="true"]{background:radial-gradient(ellipse at 15% 0%,#aa896044,transparent 65%),linear-gradient(125deg,#796047,#493b30);box-shadow:inset 0 1px 0 #f1d7ac55,0 5px 16px #493b3014;color:#fff8ef}
@@ -538,7 +538,7 @@ body.subpage .profile-colleague .doctor-photo.original img{position:absolute;ins
 /* Keep the original compact frame; fit the complete image inside it. */
 @media(min-width:1024px){
  body.screen-scroll-home #care .care-comparison{height:clamp(220px,36vh,475px);max-height:none;aspect-ratio:auto}
- .care-showcase .care-comparison .care-scene,.care-showcase .care-comparison .care-scene-soft img{object-fit:cover;object-position:center;background:transparent}
+ .care-showcase .care-comparison .care-scene,.care-showcase .care-comparison .care-scene-soft img{object-fit:cover;background:transparent}
 }
 @media(min-width:1024px) and (min-height:1000px){body.screen-scroll-home #care .care-comparison{height:clamp(300px,44vh,530px)}}
 @media(min-width:1024px) and (max-height:800px){body.screen-scroll-home #care .care-comparison{height:clamp(200px,30vh,270px)}}
