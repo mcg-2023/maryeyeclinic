@@ -28,3 +28,11 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 .sub-visual-photo img[src$="hero-retina-amd-v1.webp"]{object-position:95% 38%}
 .sub-visual-photo img[src$="hero-retina-diabetes-v1.webp"]{object-position:50% 52%}
 .sub-visual-photo img[src$="hero-retina-glaucoma-v1.webp"]{object-position:50% 16%}
+
+.sub-visual-photo img[src$="hero-pediatric-strabismus-v1.webp"]{object-position:30% 91%}
+.sub-visual-photo img[src$="hero-pediatric-exam-v1.webp"]{object-position:30% 72%}
+.unified-category .dream-vision .ed-comparison.uc-vision{height:100%!important;aspect-ratio:auto!important;margin:0;border-radius:inherit}
+.dream-vision + .uc-comparison-note{margin-inline:var(--visual-gutter);text-align:center;text-wrap:balance}
+@media(min-width:701px){
+ .dream-vision .ed-comparison-labels{inset-inline:clamp(94px,7vw,130px)}
+}
