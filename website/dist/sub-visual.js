@@ -17,6 +17,10 @@
  if(key==='cataract')item[2]='밝은 창가에서 책을 펴고 마주 보며 대화하는 노부부';
  if(key==='presbyopia')item[2]='안경을 살짝 내리고 스마트폰 화면을 살펴보는 중년 여성';
  if(key==='lens')item[2]='공원에서 어깨를 감싸고 먼 곳을 함께 바라보는 노부부';
+ if(key==='retina-amd')item[2]='창가에서 책을 읽는 여성';
+ if(key==='retina-diabetes')item[2]='혈당계로 손끝의 혈당을 측정하는 모습';
+ if(key==='retina-detachment')item[2]='눈 모형을 들고 환자에게 설명하는 안과 의사';
+ if(key==='retina-glaucoma')item[2]='안과 검사 장비에 턱을 대고 검사를 받는 여성';
  const copy={
  'online-consultation':['진료 전 궁금한 점을 남겨주세요','상담 내용은 비밀글로 보호되며, 관리자 확인 후 답변드립니다.'],
  'customer-center':['궁금한 점에 귀 기울이겠습니다','진료와 내원에 관한 질문부터 자주 묻는 안내까지, 편하게 확인해 보세요.'],
