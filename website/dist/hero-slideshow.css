@@ -33,6 +33,10 @@ body .hero-slideshow .hero-photo-toolbar .hero-photo-play:disabled{opacity:.58;c
 }
 @media(max-width:360px){body .hero-slideshow .hero-photo-toolbar .hero-photo-arrow{display:none}}
 @media(max-width:700px) and (orientation:portrait){
+ .hero-slideshow .hero-photo-slide[data-photo-kind="room"]::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 105% 300px at 12% calc(100% - 205px),#211810bd 0%,#21181094 38%,transparent 84%);
+ }
  body .hero.hero-video.hero-slideshow::after{background:linear-gradient(0deg,#20160fe8 0%,#20160fab 26%,#20160f29 58%,#20160f0a 82%)}
  /* The whole group stays visible; the portrait frame never crops an outer face. */
  body .hero.hero-video.hero-slideshow .hero-photo-slide[data-photo-kind="doctors"] picture{top:7%;bottom:auto;height:68%;overflow:visible}
