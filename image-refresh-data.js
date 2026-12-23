@@ -14,8 +14,8 @@
     "care-dry": "refresh-20261222-hero-care-dry.webp",
     "care-oculoplastic": "refresh-20261222-hero-care-oculoplastic.webp",
     "care-exam": "refresh-20261222-hero-care-exam.webp",
-    "care-ptosis": "refresh-20261222-hero-care-ptosis.webp",
-    "care-entropion": "facility-consultation-01.jpg"
+    "care-ptosis": "hero-care-ptosis-v1.webp",
+    "care-entropion": "hero-care-entropion-v1.webp"
   },
   "pageHeroes": {
     "interest": "refresh-20261222-journal-family.webp"
