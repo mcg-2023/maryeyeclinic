@@ -31,6 +31,8 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 
 .sub-visual-photo img[src$="hero-pediatric-strabismus-v1.webp"]{object-position:30% 91%}
 .sub-visual-photo img[src$="hero-pediatric-exam-v1.webp"]{object-position:30% 72%}
+.sub-visual-photo img[src$="hero-care-ptosis-v1.webp"]{object-position:50% 40%}
+.sub-visual-photo img[src$="hero-care-entropion-v1.webp"]{object-position:45% 9%}
 .unified-category .dream-vision .ed-comparison.uc-vision{height:100%!important;aspect-ratio:auto!important;margin:0;border-radius:inherit}
 .dream-vision + .uc-comparison-note{margin-inline:var(--visual-gutter);text-align:center;text-wrap:balance}
 @media(min-width:701px){
