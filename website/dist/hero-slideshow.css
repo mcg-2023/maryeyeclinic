@@ -6,6 +6,13 @@ body .hero.hero-video.hero-slideshow .hero-visual{background:#382b21}
 .hero-slideshow .hero-photo-slide picture{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 body .hero.hero-video.hero-slideshow .hero-photo-slide img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;object-fit:cover;object-position:var(--hero-photo-focus,50% 50%);user-select:none;-webkit-user-drag:none}
 .hero-slideshow .hero-photo-slide[data-photo-kind="doctors"]{background:#f1e2d8}
+/* Match the warm lobby lighting without changing the shared room photos elsewhere. */
+.hero-slideshow .hero-photo-slide[data-photo-kind="room"] img{
+ filter:contrast(.88) sepia(.23) saturate(.68) brightness(.97);
+}
+.hero-slideshow .hero-photo-slide[data-photo-kind="room"] + [data-photo-kind="room"] img{
+ filter:contrast(.87) sepia(.34) saturate(.72) brightness(.9);
+}
 body .hero.hero-video.hero-slideshow::after{background:linear-gradient(90deg,#20160fc4 0%,#20160f82 34%,#20160f18 72%),linear-gradient(0deg,#20160f61 0%,transparent 38%)}
 body .hero-slideshow .hero-photo-toolbar{z-index:2}
 .hero-slideshow .hero-photo-controls{display:flex;align-items:center;gap:7px}
