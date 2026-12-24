@@ -79,7 +79,10 @@ body.subpage{--sub-visual-bg:#f3eee6}
 .directions-panels{display:grid;grid-template-columns:1fr 1fr;min-height:390px}
 .directions-panels article{padding:70px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
 .directions-hours-panel{background:#80694f}
-.directions-contact-panel{background:linear-gradient(#2a2118b0,#2a2118c4),url('assets/facility-reception-02.jpg') center/cover}
+.directions-contact-panel{background:linear-gradient(#2a2118b0,#2a2118c4),url('assets/clinic-interior-symbol-metal-v3.webp') center/cover}
+@media(max-width:480px){
+ .directions-contact-panel{background-position:center,25% bottom;background-size:cover,auto 116%}
+}
 .directions-panels h3{font-size:27px;font-weight:500;margin:0 0 28px}
 .directions-panels dl{width:min(360px,100%);margin:0}
 .directions-panels dl>div{display:flex;justify-content:space-between;gap:20px;font-size:24px;margin-bottom:14px}
