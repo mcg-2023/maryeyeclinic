@@ -8,7 +8,7 @@
  'about-philosophy':['Our Philosophy','facility-waiting-01.jpg','은은한 조명과 소파가 있는 주례성모안과 대기 공간과 복도'],
  'about-history':['Our History','history-waiting-lounge.jpg','주례성모안과 공간'],
  'about-facilities':['Our Facilities','facility-waiting-02.jpg','병원 대기 공간'],
- 'about-location':['Visit Us','facility-reception-04-blurred-v1.webp','병원 접수 공간'],
+ 'about-location':['Visit Us','visit-clinic-hall-v1.webp','유리벽과 대기용 벤치가 있는 주례성모안과 내부 복도'],
  interest:['Eye Health Journal','hero-journal-family-v1.webp','어린아이와 부모가 함께하는 가족의 일상']
  };
  const p=data[key],item=p?[p.en,p.hero,p.heroAlt||p.title+' 진료 주제를 위한 이미지']:info[key];if(!item)return '';
