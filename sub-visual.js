@@ -5,7 +5,7 @@
  'customer-center':['Q&A','consultation-reception-natural-logo-v4.webp','주례성모안과 접수 및 안내 공간'],
  'about-greeting':['Greetings','facility-consultation-01.jpg','주례성모안과 진료 공간'],
  'about-doctors':['Our Doctors','facility-consultation-02.jpg','주례성모안과 원내 상담 공간'],
- 'about-philosophy':['Our Philosophy','doctors-group-original-20261130-v1.webp','주례성모안과 세 원장의 프로필'],
+ 'about-philosophy':['Our Philosophy','facility-waiting-01.jpg','은은한 조명과 소파가 있는 주례성모안과 대기 공간과 복도'],
  'about-history':['Our History','history-waiting-lounge.jpg','주례성모안과 공간'],
  'about-facilities':['Our Facilities','facility-waiting-02.jpg','병원 대기 공간'],
  'about-location':['Visit Us','facility-reception-04-blurred-v1.webp','병원 접수 공간'],
@@ -54,7 +54,7 @@
  const titleUnits=[...item[0]].reduce((sum,char)=>sum+(/[ilj]/.test(char)?.3:/[mwMW]/.test(char)?.9:char===' '?.26:/[A-Z&]/.test(char)?.76:.56)-.055,0).toFixed(2);
  const title=`<span class="sub-visual-title-line" style="--title-units:${titleUnits}"><span class="sub-visual-accent">${item[0]}</span></span>`;
 
- const photo=heroContent||(['about-doctors','about-philosophy'].includes(key)?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`);
+ const photo=heroContent||(key==='about-doctors'?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`);
  return `<section class="sub-visual" id="sub-visual" aria-label="${item[0]}"><div class="sub-visual-title"><h1>${title}</h1><div class="sub-visual-copy"><h2>${message[0]}</h2><p>${message[1]}</p></div></div>${photo}</section>`;
 });
 
