@@ -37,7 +37,7 @@
  }
  function schedule(){
   stop();paint();if(blocked())return;
-  warmNext();timer=setTimeout(()=>{timer=null;let next=(current+1)%slides.length;for(let i=0;i<slides.length&&failed.has(next);i++)next=(next+1)%slides.length;if(next!==current)show(next,false);else{userPaused=true;paint();}},5500);
+  warmNext();timer=setTimeout(()=>{timer=null;let next=(current+1)%slides.length;for(let i=0;i<slides.length&&failed.has(next);i++)next=(next+1)%slides.length;if(next!==current)show(next,false);else{userPaused=true;paint();}},4500);
  }
  async function show(index,manual=true){
   const next=(index+slides.length)%slides.length,token=++revision;desired=next;stop();
