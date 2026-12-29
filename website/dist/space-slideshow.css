@@ -69,6 +69,7 @@ body.screen-scroll-home #space .section-head{flex:none;margin-bottom:22px}
  #space .space-slideshow-stage{height:auto;aspect-ratio:4/3;border-radius:16px}
  #space .space-slideshow-slide{width:82%;height:calc(100% - 32px);border-radius:16px;box-shadow:0 12px 23px -13px #58412e66}
  #space .space-slideshow-slide img{object-position:var(--space-photo-focus-mobile,center)}
+ #space .space-slideshow-slide img[src$="-door.webp"]{height:124%;top:-24%;object-position:10% 50%}
  #space .space-slideshow-slide[data-space-position="-1"]{--space-x:-66%;--space-scale:.82;--space-depth:-55px;--space-turn:11deg}
  #space .space-slideshow-slide[data-space-position="1"]{--space-x:66%;--space-scale:.82;--space-depth:-55px;--space-turn:-11deg}
  #space .space-slideshow-bottom{align-items:center;gap:12px;padding-inline:9%;min-height:46px}

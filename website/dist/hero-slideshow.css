@@ -6,11 +6,15 @@ body .hero.hero-video.hero-slideshow .hero-visual{background:#382b21}
 .hero-slideshow .hero-photo-slide picture{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 body .hero.hero-video.hero-slideshow .hero-photo-slide img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;object-fit:cover;object-position:var(--hero-photo-focus,50% 50%);user-select:none;-webkit-user-drag:none}
 .hero-slideshow .hero-photo-slide[data-photo-kind="doctors"]{background:#f1e2d8}
+.hero-slideshow .hero-photo-slide[data-photo-kind="doctors"] img{filter:url(#hero-portrait-detail)}
+@media(max-width:700px){
+ .hero-slideshow .hero-photo-slide[data-photo-kind="doctors"] img{filter:url(#hero-portrait-small)}
+}
 /* Match the warm lobby lighting without changing the shared room photos elsewhere. */
 .hero-slideshow .hero-photo-slide[data-photo-kind="room"] img{
  filter:contrast(.88) sepia(.23) saturate(.68) brightness(.97);
 }
-.hero-slideshow .hero-photo-slide[data-photo-kind="room"] + [data-photo-kind="room"] img{
+.hero-slideshow .hero-photo-slide[data-photo-kind="room"] img[src$="facility-treatment-01-v2.webp"]{
  filter:contrast(.87) sepia(.34) saturate(.72) brightness(.9);
 }
 body .hero.hero-video.hero-slideshow::after{background:linear-gradient(90deg,#20160fc4 0%,#20160f82 34%,#20160f18 72%),linear-gradient(0deg,#20160f61 0%,transparent 38%)}
@@ -35,11 +39,16 @@ body .hero-slideshow .hero-photo-toolbar .hero-photo-play:disabled{opacity:.58;c
  body .hero.hero-video.hero-slideshow .hero-visual{background-image:none}
  body .hero-slideshow .hero-photo-toolbar{position:absolute;inset:auto 100px 16px clamp(20px,6vw,36px);min-height:44px;margin:0;padding:0;border:0;display:flex;justify-content:flex-start;gap:0}
  .hero-slideshow .hero-photo-brand{display:none}
- .hero-slideshow .hero-photo-controls{width:min(100%,310px);justify-content:space-between;gap:4px}
- body .hero-slideshow .hero-photo-toolbar .hero-photo-dot{width:20px}
+ .hero-slideshow .hero-photo-controls{width:min(100%,310px);justify-content:space-between;gap:2px}
+ body .hero-slideshow .hero-photo-toolbar .hero-photo-dot{width:clamp(16px,calc((100vw - 274px) / 7),20px)}
 }
-@media(max-width:360px){body .hero-slideshow .hero-photo-toolbar .hero-photo-arrow{display:none}}
+@media(max-width:374px){body .hero-slideshow .hero-photo-toolbar .hero-photo-arrow{display:none}}
 @media(max-width:700px) and (orientation:portrait){
+ /* Keep the microscope and embroidered sleeve together above the caption. */
+ body .hero.hero-video.hero-slideshow .hero-photo-slide img[src$="clinic-dec-doctor-exam.webp"]{
+  height:min(100%,128vw);object-position:74% 20%;
+  mask-image:linear-gradient(#000 0% 78%,transparent);
+ }
  .hero-slideshow .hero-photo-slide[data-photo-kind="room"]::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse 105% 300px at 12% calc(100% - 205px),#211810bd 0%,#21181094 38%,transparent 84%);
