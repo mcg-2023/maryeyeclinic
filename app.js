@@ -21,15 +21,14 @@ const SPACES=[
  ['검사실','image25.png','눈 상태를 살피는 검사 공간입니다.'],
  ['진료실','facility-treatment-01-v2.webp','검사 결과를 확인하고 진료 방향을 상담합니다.'],
  ['입원실','facility-inpatient-01-v1.webp','편안하게 안정을 취할 수 있는 입원 공간입니다.'],
- ['회복실','facility-recovery-01-v2.webp','진료 후 편안하게 쉬어가는 공간입니다.'],
- ['렌즈실',null,''],
+ ['회복실','clinic-dec-recovery-door.webp','진료 후 편안하게 쉬어가는 공간입니다.'],
+ ['렌즈실','clinic-dec-lens-door.webp','렌즈 착용과 관리 방법을 안내하는 공간입니다.'],
  ['상담실','facility-counseling-01-v1.webp','진료와 검사에 관한 상담을 나누는 공간입니다.']
 ];
 const SPACE_THUMBNAILS={
  'facility-reception-current-01-v1.webp':['space-reception-mobile',2000],
  'facility-treatment-01-v2.webp':['space-treatment-mobile',1600],
  'facility-inpatient-01-v1.webp':['space-inpatient-mobile',2000],
- 'facility-recovery-01-v2.webp':['space-recovery-mobile',1800],
  'facility-counseling-01-v1.webp':['space-counseling-mobile',1800]
 };
 function spaceThumbnail(file,alt){

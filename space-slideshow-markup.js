@@ -14,7 +14,6 @@
   'facility-examination-01.jpg':['50% 60%','50% 50%'],'facility-examination-02.jpg':['50% 60%','50% 50%'],'facility-examination-03.jpg':['50% 60%','50% 50%'],'facility-examination-04.jpg':['55% 60%','55% 50%'],
   'facility-treatment-01-v2.webp':['50% 60%','50% 50%'],'facility-treatment-02-v2.webp':['50% 62%','50% 50%'],'facility-treatment-03-v2.webp':['50% 60%','50% 50%'],
   'facility-inpatient-01-v1.webp':['50% 95%','50% 50%'],'facility-inpatient-02-v1.webp':['50% 95%','50% 50%'],
-  'facility-recovery-01-v2.webp':['50% 95%','50% 50%'],'facility-recovery-02-v2.webp':['50% 95%','50% 50%'],'facility-recovery-03-v2.webp':['50% 90%','50% 50%'],
   'facility-counseling-01-v1.webp':['35% 45%','35% 50%']
  };
  const photos=rooms.flatMap((group,room)=>group.images.map((image,photo)=>{const focal=focalPoints[image.src.split('/').pop().split('?')[0]]||['center','center'];return{src:image.src,alt:image.alt||group.title+' 사진',focal:image.focal||image.objectPosition||focal[0],focalMobile:image.focalMobile||focal[1],room,title:group.title,description:group.description||'',photo,total:group.images.length};}));

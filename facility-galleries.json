@@ -102,29 +102,45 @@
   {
     "id": "recovery",
     "title": "회복실",
-    "cover": "facility-recovery-01-v2.webp",
+    "cover": "clinic-dec-recovery-door.webp",
     "description": "진료 후 편안하게 쉬어가는 공간입니다.",
     "images": [
       {
-        "src": "assets/facility-recovery-01-v2.webp",
-        "alt": "주례성모안과 회복실 사진 1"
+        "src": "assets/clinic-dec-recovery-door.webp",
+        "alt": "은은한 조명이 비치는 회복실 입구",
+        "focalMobile": "34% 50%",
+        "focal": "50% 94%"
       },
       {
-        "src": "assets/facility-recovery-02-v2.webp",
-        "alt": "주례성모안과 회복실 사진 2"
+        "src": "assets/clinic-dec-recovery-bed.webp",
+        "alt": "회복실 침대 옆 작은 테이블과 조명",
+        "focalMobile": "49% 50%"
       },
       {
-        "src": "assets/facility-recovery-03-v2.webp",
-        "alt": "주례성모안과 회복실 사진 3"
+        "src": "assets/clinic-dec-recovery-light.webp",
+        "alt": "회복실 조명 아래 놓인 초록 식물",
+        "focalMobile": "50% 42%"
       }
     ]
   },
   {
     "id": "lens-room",
     "title": "렌즈실",
-    "cover": null,
-    "description": "",
-    "images": []
+    "cover": "clinic-dec-lens-door.webp",
+    "description": "렌즈 착용과 관리 방법을 안내하는 공간입니다.",
+    "images": [
+      {
+        "src": "assets/clinic-dec-lens-door.webp",
+        "alt": "유리문 너머로 조명이 비치는 렌즈실 입구",
+        "focalMobile": "29% 50%",
+        "focal": "50% 94%"
+      },
+      {
+        "src": "assets/clinic-dec-lens-set.webp",
+        "alt": "렌즈실에 정리된 시험 착용 렌즈",
+        "focalMobile": "50% 55%"
+      }
+    ]
   },
   {
     "id": "counseling",
