@@ -9,7 +9,7 @@
  const rooms=groups.filter(group=>Array.isArray(group.images)&&group.images.length);
  if(!rooms.length)return '';
  const focalPoints={
-  'facility-waiting-01.jpg':['50% 60%','50% 50%'],'facility-waiting-02.jpg':['50% 65%','50% 50%'],'facility-waiting-03.jpg':['50% 55%','50% 50%'],'facility-waiting-04.jpg':['50% 70%','50% 50%'],
+  'facility-waiting-01.jpg':['50% 60%','50% 50%'],'facility-waiting-02.jpg':['50% 65%','50% 50%'],'facility-waiting-03.jpg':['50% 55%','50% 50%'],
   'facility-reception-current-01-v1.webp':['50% 45%','50% 50%'],'facility-reception-04-blurred-v1.webp':['60% 45%','60% 50%'],
   'facility-examination-01.jpg':['50% 60%','50% 50%'],'facility-examination-02.jpg':['50% 60%','50% 50%'],'facility-examination-03.jpg':['50% 60%','50% 50%'],'facility-examination-04.jpg':['55% 60%','55% 50%'],
   'facility-treatment-01-v2.webp':['50% 60%','50% 50%'],'facility-treatment-02-v2.webp':['50% 62%','50% 50%'],'facility-treatment-03-v2.webp':['50% 60%','50% 50%'],

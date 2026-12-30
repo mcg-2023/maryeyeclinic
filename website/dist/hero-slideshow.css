@@ -67,3 +67,7 @@ body .hero-slideshow .hero-photo-toolbar .hero-photo-play:disabled{opacity:.58;c
 @media(prefers-reduced-motion:reduce){
  .hero-slideshow .hero-photo-slide,.hero-slideshow .hero-photo-dot>span{transition:none}
 }
+@media(max-width:389px){
+ body.screen-scroll-home #main .hero-slideshow .hero-copy h1{font-size:11.4vw}
+ body.screen-scroll-home #main .hero-slideshow .hero-intro{font-size:min(17.5px,4.55vw);max-width:calc(100% - 60px)}
+}
