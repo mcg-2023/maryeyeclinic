@@ -50,6 +50,11 @@
   if(disposed||token!==revision)return;
   if(!manual&&blocked()&&!failed.has(current)){desired=current;return;}
   current=next;
+  const caption=slides[current].querySelector('[data-hero-caption]')?.content;
+  if(caption){
+   hero.querySelector('#hero-title').replaceChildren(caption.firstElementChild.cloneNode(true));
+   hero.querySelector('.hero-intro').replaceChildren(caption.lastElementChild.cloneNode(true));
+  }
   slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===current);slide.setAttribute('aria-hidden',String(i!==current));});
   dots.forEach((dot,i)=>{dot.setAttribute('aria-pressed',String(i===current));if(i===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
   if(manual)status.textContent=dots[current].getAttribute('aria-label');

@@ -12,10 +12,6 @@
       {
         "src": "assets/facility-waiting-03.jpg",
         "alt": "대기 공간 사진 3"
-      },
-      {
-        "src": "assets/facility-waiting-04.jpg",
-        "alt": "대기 공간 사진 4"
       }
     ],
     "title": "대기 공간",
@@ -94,8 +90,14 @@
         "alt": "주례성모안과 입원실 사진 1"
       },
       {
+        "src": "assets/facility-inpatient-entry.webp",
+        "alt": "주례성모안과 입원실 침대와 출입구",
+        "focal": "50% 95%",
+        "focalMobile": "42% 50%"
+      },
+      {
         "src": "assets/facility-inpatient-02-v1.webp",
-        "alt": "주례성모안과 입원실 사진 2"
+        "alt": "주례성모안과 입원실 창가와 의자"
       }
     ]
   },
