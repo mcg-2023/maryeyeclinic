@@ -39,6 +39,35 @@
   stop();paint();if(blocked())return;
   warmNext();timer=setTimeout(()=>{timer=null;let next=(current+1)%slides.length;for(let i=0;i<slides.length&&failed.has(next);i++)next=(next+1)%slides.length;if(next!==current)show(next,false);else{userPaused=true;paint();}},4500);
  }
+ const title=hero.querySelector('#hero-title'),intro=hero.querySelector('.hero-intro');
+ let captionMotion=[];
+ function changeCaption(slide){
+  const caption=slide.querySelector('[data-hero-caption]')?.content;
+  if(!caption)return;
+  const replace=()=>{
+   title.replaceChildren(caption.firstElementChild.cloneNode(true));
+   intro.replaceChildren(caption.lastElementChild.cloneNode(true));
+  };
+  // Fade out before swapping text so the two captions never overlap.
+  const opacity=captionMotion.length?getComputedStyle(title).opacity:1;
+  captionMotion.forEach(animation=>animation.cancel());
+  captionMotion=[];
+  if(reduced.matches||!title.animate){replace();return;}
+  const fadeOut=[title,intro].map(el=>el.animate([{opacity},{opacity:0}],{
+   duration:240,easing:'ease-in-out',fill:'forwards'
+  }));
+  captionMotion=fadeOut;
+  fadeOut[0].onfinish=()=>{
+   if(captionMotion!==fadeOut)return;
+   replace();
+   fadeOut.forEach(animation=>animation.cancel());
+   const fadeIn=[title,intro].map(el=>el.animate([
+    {opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}
+   ],{duration:710,easing:'cubic-bezier(.22,.61,.36,1)'}));
+   captionMotion=fadeIn;
+   fadeIn[0].onfinish=()=>{if(captionMotion===fadeIn)captionMotion=[];};
+  };
+ }
  async function show(index,manual=true){
   const next=(index+slides.length)%slides.length,token=++revision;desired=next;stop();
   if(next===current){schedule();return;}
@@ -50,11 +79,7 @@
   if(disposed||token!==revision)return;
   if(!manual&&blocked()&&!failed.has(current)){desired=current;return;}
   current=next;
-  const caption=slides[current].querySelector('[data-hero-caption]')?.content;
-  if(caption){
-   hero.querySelector('#hero-title').replaceChildren(caption.firstElementChild.cloneNode(true));
-   hero.querySelector('.hero-intro').replaceChildren(caption.lastElementChild.cloneNode(true));
-  }
+  changeCaption(slides[current]);
   slides.forEach((slide,i)=>{slide.classList.toggle('is-active',i===current);slide.setAttribute('aria-hidden',String(i!==current));});
   dots.forEach((dot,i)=>{dot.setAttribute('aria-pressed',String(i===current));if(i===current)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current');});
   if(manual)status.textContent=dots[current].getAttribute('aria-label');
