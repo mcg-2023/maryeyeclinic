@@ -71,3 +71,12 @@ body .hero-slideshow .hero-photo-toolbar .hero-photo-play:disabled{opacity:.58;c
  body.screen-scroll-home #main .hero-slideshow .hero-copy h1{font-size:11.4vw}
  body.screen-scroll-home #main .hero-slideshow .hero-intro{font-size:min(17.5px,4.55vw);max-width:calc(100% - 60px)}
 }
+/* Preserve the consultation headline's single intentional line break. */
+.hero-slideshow .hero-consult-heading{
+ display:block;
+ white-space:nowrap;
+ font-size:min(1em,10.8vw,75px);
+}
+@media(max-width:700px){
+ .hero-slideshow .hero-consult-heading{font-size:min(1em,10.8vw,52px)}
+}

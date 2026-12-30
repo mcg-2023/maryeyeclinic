@@ -8,7 +8,7 @@
   {title:'의료진',file:'hero-trio-desktop-hd.webp',mobile:'hero-trio-mobile-hd.webp',width:4344,height:1448,focus:'10% 50%',kind:'doctors',alt:'주례성모안과 유지명, 이정헌, 송도윤 원장 프로필',
    heading:'세 사람의 시선이<br>당신을 향합니다',intro:'각자의 전문 분야를 가진<br><strong>3인의 안과 전문의</strong>가 함께합니다.'},
   {title:'원장님 진료',file:'clinic-dec-doctor-care.webp',width:2240,height:1383,focus:'50% 15%',mobileFocus:'65% 50%',alt:'진료실에서 환자의 눈 상태를 살펴보는 원장님',
-   heading:'눈을 보기 전에<br>마음을 먼저 봅니다',intro:'어디가 불편하신지, 무엇이 걱정인지<br>먼저 듣겠습니다.'},
+   heading:'<span class="hero-consult-heading">눈을 보기 전에<br>마음을 먼저 봅니다</span>',intro:'어디가 불편하신지, 무엇이 걱정인지<br>먼저 듣겠습니다.'},
   {title:'검사실',file:'facility-examination-01.jpg',width:1920,height:1246,focus:'55% 56%',mobileFocus:'66% 50%',kind:'room',alt:'주례성모안과의 눈 검사 장비와 검사실',
    heading:'작은 변화도<br>놓치지 않도록',intro:'눈이 보내는 신호를<br>하나하나 꼼꼼히 살핍니다.'},
   {title:'현미경 검사',file:'clinic-dec-doctor-exam.webp',width:2240,height:1336,focus:'50% 20%',mobileFocus:'76% 50%',alt:'세극등 현미경으로 눈을 검사하는 원장님',
