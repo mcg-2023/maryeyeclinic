@@ -56,7 +56,7 @@
   'about-doctors':'의료진 소개','about-philosophy':'진료 철학','about-location':'오시는길',
   'about-greeting':'인사말','about-history':'연혁','about-facilities':'원내 둘러보기'
  }[key];
- const photo=heroContent||(key==='about-doctors'?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`);
+ const photo=heroContent||(key==='about-doctors'?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo${key==='about-location'?' location-photo':''}"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`);
  return `<section class="sub-visual diagnosis-banner" id="sub-visual" aria-labelledby="diagnosis-title">${photo}<div class="diagnosis-heading"><h1 id="diagnosis-title">${title}</h1><p>${message[0]}</p></div></section>`;
 });
 
