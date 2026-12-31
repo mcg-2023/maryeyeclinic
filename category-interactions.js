@@ -1,5 +1,26 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+ const charts=document.querySelectorAll('.clinic-surgery-columns,.uc-chart-columns');
+ if(charts.length&&!reduced.matches&&'IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const {target,intersectionRatio} of entries){
+    if(intersectionRatio<.35)continue;
+    observer.unobserve(target);
+    target.classList.replace('chart-waiting','chart-rising');
+   }
+  },{threshold:.35});
+  charts.forEach(chart=>{
+   chart.querySelectorAll('.clinic-surgery-bar,.uc-chart-bar').forEach((bar,index)=>{
+    bar.style.setProperty('--rise-delay',Math.min(index,8)*75+'ms');
+   });
+   chart.classList.add('chart-waiting');
+   observer.observe(chart);
+  });
+  reduced.addEventListener('change',()=>{
+   observer.disconnect();
+   charts.forEach(chart=>chart.classList.remove('chart-waiting','chart-rising'));
+  },{once:true});
+ }
  const mobileHighlights=matchMedia('(max-width:700px)');
  const highlights=[...document.querySelectorAll('.uc-highlight')];
  let highlightFrame;

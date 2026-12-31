@@ -45,3 +45,16 @@
  .clinic-surgery-bar b{font-size:10px}
  .clinic-surgery-label{font-size:10px}
 }
+
+@media screen and (prefers-reduced-motion:no-preference){
+ .chart-waiting :is(.clinic-surgery-bar,.uc-chart-bar){opacity:0}
+ .chart-rising :is(.clinic-surgery-bar,.uc-chart-bar){
+  transform-origin:center bottom;
+  animation:clinic-bar-rise 850ms cubic-bezier(.22,.75,.24,1) var(--rise-delay) backwards;
+ }
+ .chart-rising :is(.clinic-surgery-bar,.uc-chart-bar)>b{
+  animation:clinic-value-in 320ms ease-out calc(var(--rise-delay) + 520ms) backwards;
+ }
+}
+@keyframes clinic-bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes clinic-value-in{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
