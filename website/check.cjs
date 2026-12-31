@@ -25,7 +25,13 @@ for(const r of ROUTES){
  }
  if(categoryData[r]){
   const issue=html.match(/<section\b[^>]*id="issue"[^>]*>[\s\S]*?<\/section>/)?.[0]||'';
-  assert(/\buc-stat-chart\b|\bclinic-surgery-chart\b/.test(issue),file+' Issue section must include a statistical chart');
+  if(r==='lens'){
+   assert(!issue && !html.includes('class="uc-issue '),file+' must omit the old Issue section');
+   assert(html.includes('id="lf-title"') && html.includes('id="lf-how"'),file+' must keep lens comparison and principles');
+   assert.strictEqual((html.match(/class="lf-product"/g)||[]).length,6,file+' must show six lens examples');
+  }else{
+   assert(/\buc-stat-chart\b|\bclinic-surgery-chart\b/.test(issue),file+' Issue section must include a statistical chart');
+  }
  }
  assert(!/href="#\/"/.test(html));
  assert(!/완치|부작용 없음|권위자|최첨단/.test(html));
