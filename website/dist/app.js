@@ -19,7 +19,7 @@ const SPACES=[
  ['대기 공간','image23.png','넓은 대기 공간에서 편안하게 진료를 기다리실 수 있습니다.'],
  ['안내데스크','facility-reception-current-01-v1.webp','진료 접수와 내원 안내를 도와드립니다.'],
  ['검사실','image25.png','눈 상태를 살피는 검사 공간입니다.'],
- ['진료실','facility-treatment-01-v2.webp','검사 결과를 확인하고 진료 방향을 상담합니다.'],
+ ['수술실','facility-treatment-01-v2.webp','안과 수술을 진행하는 공간입니다.'],
  ['입원실','clinic-dec-recovery-bed.webp','편안하게 안정을 취할 수 있는 입원 공간입니다.'],
  ['회복실','clinic-dec-recovery-door.webp','진료 후 편안하게 쉬어가는 공간입니다.'],
  ['렌즈실','clinic-dec-lens-door.webp','렌즈 착용과 관리 방법을 안내하는 공간입니다.'],
