@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350" fill="none">
+ <defs>
+  <radialGradient id="glass" cx=".42" cy=".45" r=".57"><stop stop-color="#fff"/><stop offset=".66" stop-color="#fffaf3"/><stop offset=".9" stop-color="#e6ceb0"/><stop offset="1" stop-color="#fff"/></radialGradient>
+  <linearGradient id="light"><stop stop-color="#c79755" stop-opacity="0"/><stop offset="1" stop-color="#c79755" stop-opacity=".45"/></linearGradient>
+  <path id="beam" d="M178 133 408 175 178 217Z" fill="url(#light)" stroke="#bc8c50" stroke-width="1.3"/>
+  <g id="point"><circle r="12" fill="#c3995b" fill-opacity=".2"/><circle r="5" fill="#9b6f3d"/></g>
+ </defs>
+ <path d="M0 133H169V217H0Z" fill="url(#light)"/>
+ <path d="M18 133H178M18 175H178M18 217H178" stroke="#bd945c" stroke-width="1.5"/>
+ <g stroke="#be965c" fill="#d6ad66" fill-opacity=".13">
+  <path d="M178 133 408 59 178 217Z M178 133 408 291 178 217Z"/>
+ </g>
+ <use href="#beam"/>
+ <use href="#point" x="408" y="59"/><use href="#point" x="408" y="175"/><use href="#point" x="408" y="291"/>
+ <g stroke="#ab8459" stroke-width="6" stroke-linecap="round"><path d="M155 151C97 45 211 18 235 55M201 199C259 305 145 332 121 295"/></g>
+ <g stroke="#b38c5f" transform="translate(178 175)">
+  <ellipse rx="53" ry="78" fill="url(#glass)" stroke-width="2"/>
+  <g opacity=".55"><ellipse rx="45" ry="68"/><ellipse rx="38" ry="58"/><ellipse rx="31" ry="48"/><ellipse rx="24" ry="38"/><ellipse rx="17" ry="27"/><ellipse rx="10" ry="16"/></g>
+ </g>
+ <g stroke="#795939" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M440 44Q451 41 461 48Q471 41 482 44V74Q471 71 461 78Q451 71 440 74ZM461 48V78"/>
+  <rect x="440" y="157" width="42" height="29" rx="3"/><path d="M461 186V194M448 194H474"/>
+  <path d="M442 279H477L485 288L477 297H442ZM461 297V314M461 279V272M451 288H474"/>
+ </g>
+ <g fill="#493522" font-family="sans-serif" font-size="21" font-weight="600">
+  <text x="505" y="67">가까운 거리</text><text x="505" y="183">중간 거리</text><text x="505" y="299">먼 거리</text>
+  <text x="18" y="113" font-size="18">들어오는 빛</text>
+ </g>
+</svg>
