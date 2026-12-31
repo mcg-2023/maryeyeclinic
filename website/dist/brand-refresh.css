@@ -49,7 +49,7 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 .subpage:has(.diagnosis-banner) .header:not(.is-scrolled) :is(.brand-logo,#nav>a,#menu-toggle){filter:brightness(0) invert(1)}
 #sub-visual.diagnosis-banner{
  position:relative;isolation:isolate;display:grid;place-items:center;
- width:100%;min-height:0;height:clamp(500px,40vw,780px);padding:100px 22px 0;
+ width:100%;min-height:0;--banner-height:clamp(500px,40vw,780px);height:var(--banner-height);padding:100px 22px 0;
  background:#38291f;color:#fff;text-align:center;overflow:hidden
 }
 #sub-visual.diagnosis-banner .sub-visual-photo{
@@ -65,7 +65,7 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 .diagnosis-heading h1{margin:0 0 18px;font-size:clamp(54px,4vw,80px);line-height:1.15;letter-spacing:-.055em;color:inherit}
 .diagnosis-heading p{margin:0;font-size:clamp(21px,1.7vw,32px);line-height:1.5;letter-spacing:-.04em;color:inherit}
 @media(max-width:700px){
- #sub-visual.diagnosis-banner{height:clamp(350px,102vw,490px);padding-top:72px}
+ #sub-visual.diagnosis-banner{--banner-height:clamp(350px,102vw,490px);padding-top:72px}
  .diagnosis-heading h1{font-size:clamp(32px,10.9vw,44px);margin:8px 0 12px}
  .diagnosis-heading p{font-size:clamp(15px,4.4vw,19px)}
 }
@@ -92,12 +92,25 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
  .diagnosis-banner .uc-comparison-note{font-size:11px;line-height:1.3}
 }
 
-/* Anchor the clinic sign (54.25% of the source width) beside the centered title. */
-.diagnosis-banner .sub-visual-photo img[src$="visit-msquare-exterior.webp"]{
- width:clamp(125%,calc(116% + 120px),132%);max-width:none;object-position:54.25% 72%
+/* Position the official emblem on the 3120 x 1328 facade at (1618, 733). */
+
+#sub-visual.diagnosis-banner .location-photo{
+ --frame:clamp(125%,calc(116% + 120px),132%);
+ width:max(var(--frame),calc(var(--banner-height) * 3120 / 1328));height:auto;aspect-ratio:3120/1328;
+ inset:72% auto auto calc(var(--frame) * .5425);transform:translate(-54.25%,-72%)
+}
+.location-photo::before,.location-photo::after{
+ content:"";position:absolute;z-index:1;left:calc(100% * 1618 / 3120);top:calc(100% * 733 / 1328);
+ transform:translate(-50%,-50%) skewY(-8deg)
+}
+.location-photo::before{width:calc(100% * 29 / 3120);height:calc(100% * 30 / 1328);background:#482f30}
+.location-photo::after{
+ width:calc(100% * 27 / 3120);height:calc(100% * 23 / 1328);background:#ffdfa3;
+ -webkit-mask:url("assets/favicon.svg") center/contain no-repeat;
+ mask:url("assets/favicon.svg") center/contain no-repeat
 }
 @media(max-width:700px){
- .diagnosis-banner .sub-visual-photo img[src$="visit-msquare-exterior.webp"]{
-  width:100%;object-position:calc(54.25% - min(38vw,235px)) 50%
+ #sub-visual.diagnosis-banner .location-photo{
+  --frame:100%;left:calc(54.25% - min(38vw,235px));top:50%;transform:translate(-54.25%,-50%)
  }
 }

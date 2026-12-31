@@ -12,6 +12,18 @@
       {
         "src": "assets/facility-waiting-03.jpg",
         "alt": "대기 공간 사진 3"
+      },
+      {
+        "src": "assets/facility-waiting-04.webp",
+        "alt": "대기 공간 선반에 놓인 렌즈 관련 수료증"
+      },
+      {
+        "src": "assets/facility-waiting-05.webp",
+        "alt": "대기 공간에 전시된 의료자문위원 위촉장"
+      },
+      {
+        "src": "assets/facility-waiting-06.webp",
+        "alt": "대기 공간에 전시된 교육 수료증과 학회 참석증"
       }
     ],
     "title": "대기 공간",
@@ -58,6 +70,26 @@
     "description": "눈의 상태를 세심하게 살피는 검사 공간입니다.",
     "id": "examination",
     "cover": "image25.png"
+  },
+  {
+    "images": [
+      {
+        "src": "assets/facility-consult-interior.webp",
+        "alt": "진료 장비와 책장이 있는 진료실 내부",
+        "focal": "50% 60%",
+        "focalMobile": "44% 50%"
+      },
+      {
+        "src": "assets/facility-consult-door.webp",
+        "alt": "진료실 1 입구와 진료 공간",
+        "focal": "50% 9%",
+        "focalMobile": "45% 50%"
+      }
+    ],
+    "title": "진료실",
+    "description": "눈 상태와 검사 결과를 살펴 진료 방향을 함께 정하는 공간입니다.",
+    "id": "consultation",
+    "cover": "facility-consult-interior.webp"
   },
   {
     "images": [
