@@ -49,12 +49,13 @@
 @media screen and (prefers-reduced-motion:no-preference){
  .chart-waiting :is(.clinic-surgery-bar,.uc-chart-bar){opacity:0}
  .chart-rising :is(.clinic-surgery-bar,.uc-chart-bar){
-  transform-origin:center bottom;
-  animation:clinic-bar-rise 850ms cubic-bezier(.22,.75,.24,1) var(--rise-delay) backwards;
+  animation:clinic-bar-rise 1100ms cubic-bezier(.333333,.666667,.666667,1) var(--rise-delay) backwards;
  }
  .chart-rising :is(.clinic-surgery-bar,.uc-chart-bar)>b{
-  animation:clinic-value-in 320ms ease-out calc(var(--rise-delay) + 520ms) backwards;
+  font-variant-numeric:tabular-nums;
+  animation:clinic-value-in 160ms ease-out var(--rise-delay) backwards;
  }
 }
-@keyframes clinic-bar-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-@keyframes clinic-value-in{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+/* Keep the numbers at their natural size while the bar grows. */
+@keyframes clinic-bar-rise{from{height:0}}
+@keyframes clinic-value-in{from{opacity:0}to{opacity:1}}
