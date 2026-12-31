@@ -2,11 +2,45 @@
  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
  const charts=document.querySelectorAll('.clinic-surgery-columns,.uc-chart-columns');
  if(charts.length&&!reduced.matches&&'IntersectionObserver' in window){
+  const formats=[0,1,2].map(digits=>new Intl.NumberFormat('ko-KR',{
+   minimumFractionDigits:digits,maximumFractionDigits:digits
+  }));
+  function countValues(chart){
+   if(!chart.getAnimations)return;
+   const counters=[];
+   for(const animation of chart.getAnimations({subtree:true})){
+    if(animation.animationName!=='clinic-bar-rise')continue;
+    const bar=animation.effect.target;
+    for(const label of bar.querySelectorAll('b strong,.uc-value-full,.uc-value-compact')){
+     const original=label.textContent;
+     const match=original.replaceAll(',','').match(/^(\d+)(?:\.(\d{1,2}))?([만~]?)$/);
+     if(!match)continue;
+     const format=formats[match[2]?.length||0];
+     const value=parseFloat(match[0]);
+     counters.push({animation,label,original,format,value,suffix:match[3]});
+     label.textContent='0'+match[3];
+    }
+   }
+   // Follow the bar's easing and stagger, including cancellation or reduced motion.
+   function update(){
+    let running=false;
+    for(const {animation,label,original,format,value,suffix} of counters){
+     const elapsed=reduced.matches?1:(animation.effect.getComputedTiming().progress??1);
+     const progress=1-(1-elapsed)**2; // Quadratic ease-out, matching clinic-bar-rise.
+     const text=progress>=1?original:format.format(value*progress)+suffix;
+     if(label.textContent!==text)label.textContent=text;
+     if(progress<1)running=true;
+    }
+    if(running)requestAnimationFrame(update);
+   }
+   if(counters.length)requestAnimationFrame(update);
+  }
   const observer=new IntersectionObserver(entries=>{
    for(const {target,intersectionRatio} of entries){
     if(intersectionRatio<.35)continue;
     observer.unobserve(target);
     target.classList.replace('chart-waiting','chart-rising');
+    countValues(target);
    }
   },{threshold:.35});
   charts.forEach(chart=>{
