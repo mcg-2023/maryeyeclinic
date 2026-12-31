@@ -13,7 +13,7 @@
    heading:'작은 변화도<br>놓치지 않도록',intro:'눈이 보내는 신호를<br>하나하나 꼼꼼히 살핍니다.'},
   {title:'현미경 검사',file:'clinic-dec-doctor-exam.webp',width:2240,height:1336,focus:'50% 20%',mobileFocus:'76% 50%',alt:'세극등 현미경으로 눈을 검사하는 원장님',
    heading:'<span class="hero-wide-heading">당신의 세상을<br>깊이 들여다봅니다</span>',intro:'눈 속 작은 떨림까지<br>오래, 그리고 세심하게 봅니다.'},
-  {title:'진료실',file:'facility-treatment-01-v2.webp',width:1600,height:1132,focus:'50% 56%',mobileFocus:'40% 50%',kind:'room',alt:'주례성모안과의 진료실과 수술 장비',
+  {title:'수술실',file:'facility-treatment-01-v2.webp',width:1600,height:1132,focus:'50% 56%',mobileFocus:'40% 50%',kind:'room',alt:'주례성모안과의 수술실과 수술 장비',
    heading:'소중한 눈이기에<br>한 번 더 살핍니다',intro:'준비부터 마무리까지<br>정성을 다하겠습니다.'}
  ];
  const photo=slides.map((slide,index)=>{
