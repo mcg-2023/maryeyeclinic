@@ -40,3 +40,54 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 @media(min-width:701px){
  .dream-vision .ed-comparison-labels{inset-inline:clamp(94px,7vw,130px)}
 }
+
+/* Detail page introductions */
+.subpage:has(.diagnosis-banner) .header{position:fixed;inset:0 0 auto}
+.subpage:has(.diagnosis-banner) .header:not(.is-scrolled){
+ background:transparent;border-color:transparent;box-shadow:none
+}
+.subpage:has(.diagnosis-banner) .header:not(.is-scrolled) :is(.brand-logo,#nav>a,#menu-toggle){filter:brightness(0) invert(1)}
+#sub-visual.diagnosis-banner{
+ position:relative;isolation:isolate;display:grid;place-items:center;
+ width:100%;min-height:0;height:clamp(500px,40vw,780px);padding:100px 22px 0;
+ background:#38291f;color:#fff;text-align:center;overflow:hidden
+}
+#sub-visual.diagnosis-banner .sub-visual-photo{
+ position:absolute;inset:0;z-index:-2;width:100%;max-width:none;height:100%;margin:0;border-radius:0;aspect-ratio:auto
+}
+.diagnosis-banner .sub-visual-photo img{width:100%;height:100%;object-fit:cover}
+[data-eye-page="cataract"] .diagnosis-banner .sub-visual-photo img{object-position:50% 14%}
+.diagnosis-banner::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:rgb(49 35 25 / 69%)
+}
+.diagnosis-heading{word-break:keep-all;text-wrap:balance;pointer-events:none}
+.diagnosis-heading h1{margin:0 0 18px;font-size:clamp(54px,4vw,80px);line-height:1.15;letter-spacing:-.055em;color:inherit}
+.diagnosis-heading p{margin:0;font-size:clamp(21px,1.7vw,32px);line-height:1.5;letter-spacing:-.04em;color:inherit}
+@media(max-width:700px){
+ #sub-visual.diagnosis-banner{height:clamp(350px,102vw,490px);padding-top:72px}
+ .diagnosis-heading h1{font-size:clamp(32px,10.9vw,44px);margin:8px 0 12px}
+ .diagnosis-heading p{font-size:clamp(15px,4.4vw,19px)}
+}
+
+@media(min-width:901px){
+ .subpage:has(.diagnosis-banner) .header:not(.is-scrolled) #nav>a{font-weight:600}
+}
+/* Keep the dream lens comparison interactive beneath its introductory text. */
+.diagnosis-banner:has(.dream-vision){--compare-header:100px}
+.diagnosis-banner .dream-vision .ed-comparison-labels{top:calc(var(--compare-header) + 12px);color:#463427}
+.diagnosis-banner .dream-vision .ed-comparison-line{top:auto;height:22%}
+.diagnosis-banner .dream-vision .ed-comparison-line b{top:40%}
+.diagnosis-banner .uc-comparison-note{position:absolute;bottom:8px;left:12px;right:12px;margin:0;font-size:13px;color:white;pointer-events:none}
+.diagnosis-banner:has(.dream-vision)::after{display:none}
+.diagnosis-banner .dream-vision .uc-vision::before{content:"";position:absolute;inset:0;z-index:1;background:rgb(49 35 25 / 69%);pointer-events:none}
+.diagnosis-banner .dream-vision:is(:focus-within,:active) .uc-vision::before{height:var(--compare-header)}
+.diagnosis-banner .dream-vision :is(.ed-comparison-labels,.ed-comparison-line){z-index:2}
+.diagnosis-banner .dream-vision input{z-index:3}
+.diagnosis-banner:has(.dream-vision:is(:focus-within,:active)) :is(.diagnosis-heading,.uc-comparison-note){opacity:0}
+.diagnosis-banner .dream-vision:is(:focus-within,:active) .ed-comparison-line{height:100%}
+.diagnosis-banner .dream-vision:is(:focus-within,:active) .ed-comparison-line b{top:50%}
+@media(max-width:900px){
+ .diagnosis-banner:has(.dream-vision){--compare-header:72px}
+ .diagnosis-banner .uc-comparison-note{font-size:11px;line-height:1.3}
+}
