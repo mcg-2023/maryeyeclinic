@@ -2,7 +2,7 @@
 (function(root,factory){if(typeof module!=='undefined')module.exports=factory();else root.ClinicImageRefreshData=factory();})(typeof window!=='undefined'?window:this,function(){
  return {
   "categoryHeroes": {
-    "cataract": "hero-cataract-couple-v1.webp",
+    "cataract": "refresh-20261222-hero-lens.webp",
     "presbyopia": "hero-presbyopia-phone-v1.webp",
     "lens": "hero-lens-park-v1.webp",
     "retina-amd": "hero-retina-amd-v1.webp",
