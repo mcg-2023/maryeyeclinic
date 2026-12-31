@@ -91,3 +91,5 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
  .diagnosis-banner:has(.dream-vision){--compare-header:72px}
  .diagnosis-banner .uc-comparison-note{font-size:11px;line-height:1.3}
 }
+
+.sub-visual-photo img[src$="visit-msquare-exterior.webp"]{object-position:69% 20%}

@@ -8,7 +8,7 @@
  'about-philosophy':['Our Philosophy','facility-waiting-01.jpg','은은한 조명과 소파가 있는 주례성모안과 대기 공간과 복도'],
  'about-history':['Our History','history-waiting-lounge.jpg','주례성모안과 공간'],
  'about-facilities':['Our Facilities','facility-waiting-02.jpg','병원 대기 공간'],
- 'about-location':['Visit Us','visit-clinic-hall-v1.webp','유리벽과 대기용 벤치가 있는 주례성모안과 내부 복도'],
+ 'about-location':['Visit Us','visit-msquare-exterior.webp','주례역 5번 출구 앞 엠스퀘어메디컬센터와 주례성모안과 9층 간판을 표시한 AI 재구성 이미지'],
  interest:['Eye Health Journal','hero-journal-family-v1.webp','어린아이와 부모가 함께하는 가족의 일상']
  };
  const p=data[key],item=p?[p.en,p.hero,p.heroAlt||p.title+' 진료 주제를 위한 이미지']:info[key];if(!item)return '';
@@ -32,7 +32,7 @@
  'customer-center':['궁금한 점에 귀 기울이겠습니다','진료와 내원에 관한 질문부터 자주 묻는 안내까지, 편하게 확인해 보세요.'],
   'about-doctors':['서로 다른 전문 분야, 함께하는 세심한 진료','세 명의 안과 전문의가 각자의 경험을 모아 환자분의 눈 건강을 함께 살핍니다.'],
   'about-philosophy':['환자분의 이야기를 듣고, 눈 상태를 세심하게 살핍니다.','작은 불편부터 치료 후의 변화까지, 내 눈에 맞는 진료의 방향을 함께 고민합니다.'],
-  'about-location':['가까이에서 함께하는 당신의 눈 건강','주례역 5번 출구 앞, 엠스퀘어메디컬센터 9층에서 만나 뵙겠습니다.'],
+  'about-location':['주례역 5번 출구 앞, 엠스퀘어메디컬센터 9층','주례역 5번 출구 앞, 엠스퀘어메디컬센터 9층에서 만나 뵙겠습니다.'],
   'cataract':['뿌옇게 느껴지는 시야, 원인부터 차근차근','수정체의 변화와 생활 속 불편을 함께 살펴 나에게 맞는 진료를 상담합니다.'],
   'presbyopia':['가까운 글씨가 잘 보이지 않기 시작했다면','읽고 보고 생활하는 거리까지 생각하며 눈의 초점 조절 변화를 살핍니다.'],
   'lens':['내 눈과 생활을 함께 생각하는 렌즈 선택','눈 상태와 평소 자주 보는 거리를 확인해 알맞은 인공수정체를 안내합니다.'],
