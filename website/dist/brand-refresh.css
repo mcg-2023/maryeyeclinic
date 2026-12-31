@@ -43,10 +43,10 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
 
 /* Detail page introductions */
 .subpage:has(.diagnosis-banner) .header{position:fixed;inset:0 0 auto}
-.subpage:has(.diagnosis-banner) .header:not(.is-scrolled){
+.subpage:has(.diagnosis-banner) .header:not(.is-scrolled,:hover,:focus-within,:has(#mega:not([hidden]))){
  background:transparent;border-color:transparent;box-shadow:none
 }
-.subpage:has(.diagnosis-banner) .header:not(.is-scrolled) :is(.brand-logo,#nav>a,#menu-toggle){filter:brightness(0) invert(1)}
+.subpage:has(.diagnosis-banner) .header:not(.is-scrolled,:hover,:focus-within,:has(#mega:not([hidden]))) :is(.brand-logo,#nav>a,#menu-toggle){filter:brightness(0) invert(1)}
 #sub-visual.diagnosis-banner{
  position:relative;isolation:isolate;display:grid;place-items:center;
  width:100%;min-height:0;--banner-height:clamp(500px,40vw,780px);height:var(--banner-height);padding:100px 22px 0;
@@ -103,11 +103,14 @@ body.subpage .profile-colleague .doctor-photo.original img.profile-portrait-neut
  content:"";position:absolute;z-index:1;left:calc(100% * 1618 / 3120);top:calc(100% * 733 / 1328);
  transform:translate(-50%,-50%) skewY(-8deg)
 }
-.location-photo::before{width:calc(100% * 29 / 3120);height:calc(100% * 30 / 1328);background:#482f30}
+.location-photo::before{
+ width:calc(100% * 29 / 3120);height:calc(100% * 29 / 1328);
+ background:#482f30;border-radius:50%;filter:blur(.45px)
+}
 .location-photo::after{
- width:calc(100% * 27 / 3120);height:calc(100% * 23 / 1328);background:#ffdfa3;
- -webkit-mask:url("assets/favicon.svg") center/contain no-repeat;
- mask:url("assets/favicon.svg") center/contain no-repeat
+ width:calc(100% * 23 / 3120);height:calc(100% * 20 / 1328);
+ background:url("assets/favicon.svg") center/contain no-repeat;
+ filter:brightness(0) invert(1) blur(clamp(.22px,.034vw,.75px))
 }
 @media(max-width:700px){
  #sub-visual.diagnosis-banner .location-photo{
