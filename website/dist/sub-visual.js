@@ -51,10 +51,12 @@
   'interest':['알아두면 좋은 눈 이야기','주례성모안과가 전하는 눈 건강 정보로 일상의 작은 변화를 살펴보세요.']
  };
  const message=copy[key]||['눈 건강을 함께 살피는 주례성모안과','진료와 검사, 머무는 시간까지 세심하게 생각합니다.'];
- const titleUnits=[...item[0]].reduce((sum,char)=>sum+(/[ilj]/.test(char)?.3:/[mwMW]/.test(char)?.9:char===' '?.26:/[A-Z&]/.test(char)?.76:.56)-.055,0).toFixed(2);
- const title=`<span class="sub-visual-title-line" style="--title-units:${titleUnits}"><span class="sub-visual-accent">${item[0]}</span></span>`;
-
+ const title=p?.title||{
+  'online-consultation':'온라인 상담','customer-center':'Q&A',interest:'눈여겨볼 정보',
+  'about-doctors':'의료진 소개','about-philosophy':'진료 철학','about-location':'오시는길',
+  'about-greeting':'인사말','about-history':'연혁','about-facilities':'원내 둘러보기'
+ }[key];
  const photo=heroContent||(key==='about-doctors'?`<div class="sub-visual-photo sub-doctors-profile"><picture><source media="(max-width:700px)" srcset="assets/doctors-group-mobile-20261130-v1.webp"><img src="assets/doctors-group-original-20261130-v1.webp" alt="주례성모안과 유지명, 이정헌, 송도윤 원장 프로필" fetchpriority="high" decoding="async"></picture></div>`:`<div class="sub-visual-photo"><img src="assets/${item[1]}" alt="${item[2]}" fetchpriority="high" decoding="async"></div>`);
- return `<section class="sub-visual" id="sub-visual" aria-label="${item[0]}"><div class="sub-visual-title"><h1>${title}</h1><div class="sub-visual-copy"><h2>${message[0]}</h2><p>${message[1]}</p></div></div>${photo}</section>`;
+ return `<section class="sub-visual diagnosis-banner" id="sub-visual" aria-labelledby="diagnosis-title">${photo}<div class="diagnosis-heading"><h1 id="diagnosis-title">${title}</h1><p>${message[0]}</p></div></section>`;
 });
 
