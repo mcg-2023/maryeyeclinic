@@ -13,6 +13,14 @@
  const beforeAfter=p.beforeAfter?`<section class="uc-before-after uc-section" aria-labelledby="ptosis-before-after-title"><div class="uc-wrap"><div class="uc-section-heading">${mark('Before & After')}<h2 id="ptosis-before-after-title">${p.beforeAfter.title}</h2></div><div class="uc-before-after-grid">${[['BEFORE','교정 전',p.beforeAfter.before],['AFTER','교정 후',p.beforeAfter.after]].map(([label,caption,image])=>`<figure class="uc-before-after-card"><figcaption><span class="uc-before-after-label" lang="en">${label}</span></figcaption><div class="uc-before-after-photo"><img src="assets/${image}" alt="안검하수 ${caption} 눈꺼풀 모습" loading="lazy" decoding="async"></div></figure>`).join('')}</div></div></section>`:'';
  const causeIntro=key==='retina-detachment'?'망막의 찢어짐이나 흉터, 고도근시, 외상 등 관련 요인을 확인합니다.':key==='care-oculoplastic'?'노화나 선천적인 눈꺼풀 구조, 외상과 질환 등 관련 원인을 확인합니다.':`${p.causes.map(([title])=>title).join(', ')} 등을 함께 살펴봅니다.`;
  function lensFocus(mark){
+  const products=[
+   ['synthesis','신테시스','Synthesis','단초점','한 거리에 초점을 맞추는 기본형입니다. 먼 곳에 초점을 맞추면 책이나 휴대폰을 볼 때 돋보기가 필요할 수 있습니다.'],
+   ['puresee','퓨어씨','TECNIS PureSee','초점심도 확장형','먼 곳부터 컴퓨터 화면 정도의 중간 거리까지 초점이 맞는 범위를 넓힌 렌즈입니다. 가까운 작은 글씨는 흐릴 수 있습니다.'],
+   ['panoptix-enhanced','팬옵틱스','AcrySof IQ PanOptix','삼중초점','먼 곳과 더불어 약 60cm의 모니터, 약 40cm의 책을 볼 때도 초점이 맞도록 설계했습니다.'],
+   ['clareon-panoptix','클라레온 팬옵틱스','Clareon PanOptix','삼중초점','팬옵틱스의 세 가지 초점 거리를 유지하면서 렌즈 소재를 클라레온으로 바꾼 모델입니다.'],
+   ['finevision','파인비전','FineVision','삼중초점','가까운 곳과 중간 거리에 각각 초점을 만드는 두 가지 미세한 무늬를 겹쳐 먼 곳까지 세 거리로 빛을 나눕니다.'],
+   ['lisatri','리사트리','ZEISS AT LISA tri','삼중초점','렌즈 중앙부는 가까운 곳과 중간 거리, 먼 곳에 초점을 맞추고 바깥쪽은 가까운 곳과 먼 곳에 초점을 맞춥니다.']
+  ];
   const views=['단초점','다초점'].map((name,i)=>`<figure>
    <div class="lf-scene" aria-hidden="true">
     <img src="assets/iol-lifestyle-far.webp" alt="산책로 너머로 보이는 먼 산과 마을" loading="lazy">
@@ -39,7 +47,15 @@
    <p>다초점 인공수정체는 눈에 들어온 빛을 나누어 여러 초점을 만듭니다. 예를 들어 삼중초점 렌즈는 가까운 책, 중간 거리의 모니터, 멀리 있는 표지판을 볼 수 있도록 설계됩니다.</p>
    <p>빛이 여러 초점으로 나뉘면 어두운 곳에서 사물의 윤곽이 덜 또렷하게 느껴질 수 있습니다. 새로운 시야에 익숙해지는 데 걸리는 시간도 사람마다 다릅니다.</p></div>
    <figure><img src="assets/lens-focus.svg" loading="lazy" width="620" height="350" alt="인공수정체를 통과한 빛이 가까운 거리, 중간 거리, 먼 거리에 해당하는 세 초점으로 나뉘는 개념도"><figcaption>삼중초점 인공수정체의 예시</figcaption></figure>
-  </div></section>`;
+  </div></section>
+  <section class="lf-products uc-wrap" aria-labelledby="lf-guide">
+   <div class="uc-section-heading">${mark('Lens Guide')}<h2 id="lf-guide">인공수정체별 특징</h2>
+   <p>렌즈의 차이를 설명하기 위한 제품 예시입니다. 실제 사용 가능한 제품과 내 눈에 맞는 렌즈는 검사 후 의료진과 상담해 주세요.</p></div>
+   <div class="lf-grid">${products.map(([asset,name,english,type,description])=>`<article class="lf-product">
+    <div class="lf-photo"><img src="assets/lens-${asset}.webp" loading="lazy" alt="${name} 인공수정체 모양"></div>
+    <span>${type}</span><h3>${name}</h3><small lang="en">${english}</small><p>${description}</p>
+   </article>`).join('')}</div>
+  </section>`;
  }
  const heroCompare=key==="pediatric-dream";
  const comparison=p.visionComparison!==false&&!['pediatric-strabismus','pediatric-exam','care-dry','care-exam','care-oculoplastic'].includes(key)?`<div class="ed-comparison uc-vision" data-effect="${p.effect}" data-mode="${key}" style="--ed-split:50%"><img src="assets/${p.scene}" alt="${p.sceneAlt||'기준 시야를 위한 장면'}" draggable="false" loading="${heroCompare?'eager':'lazy'}" decoding="async"><div class="ed-comparison-haze" aria-hidden="true"><img src="assets/${p.sceneChanged||p.scene}" alt="${p.sceneChangedAlt||'시야 변화를 연출한 장면'}" draggable="false" loading="${heroCompare?'eager':'lazy'}" decoding="async"><span class="uc-effect-overlay"></span></div><div class="ed-comparison-labels" aria-hidden="true"><span>${comparisonLabels[0]}</span><span>${comparisonLabels[1]}</span></div><div class="ed-comparison-line" aria-hidden="true"><b>↔</b></div><input type="range" min="0" max="100" value="50" aria-label="${p.title} 시야 비교 경계 조절"></div>`:'';
@@ -48,7 +64,7 @@
  return `<article class="eye-detail unified-category" data-eye-page="${key}">${visual(key,hero)}
  <section class="uc-about uc-section uc-wrap" id="explanation"><div class="uc-about-copy">${mark('About')}<h2>${p.title}</h2><p class="uc-highlight">${p.highlight}</p><div class="uc-description"><p>${p.about.join(' ')}</p></div></div><figure class="uc-about-photo${p.aboutComparison?' uc-about-comparison':''}"><img src="assets/${p.aboutImage}" alt="${p.aboutImageAlt||p.title+' 이해를 돕는 실사형 3D 의학 이미지'}" loading="lazy" decoding="async"></figure></section>
 ${comparison&&!heroCompare?`<section class="uc-compare uc-section uc-wrap" aria-label="${p.title} 시야 비교">${comparison}${note}</section>`:''}
- ${key==='lens'?lensFocus(mark):''}${beforeAfter}<section class="uc-issue uc-section" id="issue"><div class="uc-wrap"><div class="uc-section-heading">${mark('Issue')}<h2>${p.title}</h2></div><div class="uc-issue-text">${p.issue.map(line=>`<p>${line}</p>`).join(' ')}</div><div class="uc-graphics">${issueCharts(key)}</div></div></section>
+ ${beforeAfter}${key==='lens'?lensFocus(mark):`<section class="uc-issue uc-section" id="issue"><div class="uc-wrap"><div class="uc-section-heading">${mark('Issue')}<h2>${p.title}</h2></div><div class="uc-issue-text">${p.issue.map(line=>`<p>${line}</p>`).join(' ')}</div><div class="uc-graphics">${issueCharts(key)}</div></div></section>`}
  <section class="uc-causes uc-section" id="causes"><div class="uc-wrap uc-cause-layout"><div class="uc-cause-intro">${mark('Causes of')}<h2>${p.title}</h2><h3>${p.causeHeading||(key==='lens'||key.includes('exam')||key==='pediatric-dream'?'함께 살펴보는 기준':'원인과 위험요인')}</h3><p>${causeIntro}</p></div><div class="uc-cause-track" tabindex="0" aria-label="${p.title} 원인과 관련 요인 카드">${p.causes.map(([title,description,image])=>`<article class="uc-cause-card"><div class="uc-cause-photo"><img src="assets/${image}" alt="${title} 관련 이미지" loading="lazy" decoding="async"></div><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></div></section>
  ${reservation({title:checkTitle,checks,image:p.checkImage||p.hero,alt:p.title+' 상담 안내 이미지',caption:'눈의 변화를 살피고,<br>필요한 진료를 안내합니다.'})}
  ${booking.dialog({image:p.bookingImage||'booking-'+key+'-v1.webp'})}</article>`;
