@@ -25,6 +25,7 @@ for(const key of ROUTES){
   if(key==='about-location')assets+='<script src="directions-page.js" defer></script>';
   if(key==='about-doctors')assets+='<script src="doctor-profiles.js" defer></script>';
   if(key==='care-ptosis')assets+='<link rel="stylesheet" href="ptosis-before-after.css">';
+  if(key==='lens')assets+='<link rel="stylesheet" href="lens-focus.css">';
   if(key==='patient-rights')assets+='<script src="patient-rights.js" defer></script>';
   if(key==='customer-center'||key==='online-consultation')assets+='<link rel="stylesheet" href="customer-center.css"><script src="customer-center-ui.js" defer></script>';
   html=html.replace('</head>',assets+'<link rel="stylesheet" href="subpages.css"><link rel="stylesheet" href="requested-refinements.css"></head>');

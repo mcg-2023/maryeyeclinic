@@ -1,0 +1,51 @@
+/* Only loaded on the intraocular lens page. */
+.lf-compare,.lf-principle{color:#4c3929;word-break:keep-all;overflow-wrap:anywhere;font-size:clamp(17px,1.35vw,21px);line-height:1.75}
+.lf-compare{padding-block:clamp(36px,5vw,84px) clamp(64px,7vw,110px)}
+.lf-compare .uc-section-heading,.lf-compare .uc-label{text-align:center;justify-content:center}
+.lf-compare #lf-title,.lf-principle #lf-how{font-size:clamp(30px,3.4vw,52px);line-height:1.32;color:#493725;margin:0;letter-spacing:-.055em}
+#lf-title span{color:#a78253;font:italic .78em Georgia,serif;margin-inline:.18em}
+.lf-compare .uc-section-heading>p:last-child,.lf-principle p:not(.uc-label){font-size:inherit;line-height:inherit;color:#705f51;margin:18px 0 0}
+.lf-views{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px);margin-top:clamp(28px,3vw,48px)}
+.lf-views figure,.lf-principle figure{margin:0;min-width:0}
+.lf-scene{position:relative;overflow:hidden;aspect-ratio:1.92;border-radius:18px;container-type:inline-size;background:#ece5d8}
+.lf-scene img{width:100%;height:100%;object-fit:cover;display:block;object-position:center 54%}
+.lf-phone{position:absolute;left:12%;top:28%;width:26%;aspect-ratio:1/2;background:linear-gradient(150deg,#2e3e43,#648284 56%,#efcb94);color:white;border:1cqw solid #222;border-radius:4cqw;box-shadow:0 0 0 .25cqw #aaa,2cqw 1cqw 3cqw #25170940;transform:rotate(-8deg);display:flex;align-items:center;flex-direction:column;font:500 2.2cqw/1.4 sans-serif;letter-spacing:0;padding-top:5cqw}
+.lf-phone:before{content:"";position:absolute;top:1cqw;width:7cqw;height:1.6cqw;border-radius:2cqw;background:#171717}
+.lf-phone b{font:400 7cqw/1.12 Arial,sans-serif;letter-spacing:-.05em}
+.lf-phone small{font-size:2.5cqw;margin-top:2cqw}
+.lf-views figure:first-child .lf-phone{filter:blur(.85cqw)}
+.lf-views figcaption{margin-top:15px;color:#675546;line-height:1.55}
+.lf-views strong{display:block;font-size:1.3em;color:#503921;margin-bottom:4px}
+.lf-compare .lf-note,.lf-principle figcaption{font-size:clamp(14px,1.1vw,17px);color:#756453;line-height:1.6;margin:18px 0 0}
+.lf-compare table{table-layout:fixed;width:100%;border-collapse:collapse;margin-top:40px;line-height:1.55;font:inherit}
+.lf-compare th,.lf-compare td{padding:20px clamp(16px,2vw,36px);vertical-align:middle;border-bottom:1px solid #ded4c8}
+.lf-compare thead th{background:#594330;color:#fff;font-weight:600}
+.lf-compare thead th:first-child{width:18%}
+.lf-compare tbody th{background:#f7f3ed;font-weight:600}
+.lf-compare td{color:#594c40;text-align:left}
+.lf-compare td+td,.lf-compare thead th+th{border-left:1px solid #b39a794f}
+.lf-principle{background:#f6f1e9;padding-block:clamp(60px,7vw,110px)}
+.lf-principle .uc-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center}
+.lf-principle figure{text-align:center}
+.lf-principle img:not(.uc-label img){width:100%;height:auto;display:block}
+@media(max-width:900px){
+ .lf-principle .uc-wrap{grid-template-columns:1fr;gap:32px}
+ .lf-principle figure{width:min(100%,560px);margin:auto}
+ .lf-principle .uc-label{justify-content:center}
+ .lf-principle #lf-how{text-align:center}
+}
+@media(max-width:700px){
+ .lf-compare,.lf-principle{font-size:16px}
+ .lf-compare #lf-title,.lf-principle #lf-how{font-size:clamp(24px,6.6vw,30px)}
+ .lf-views{grid-template-columns:1fr;gap:26px}
+ .lf-views figcaption{margin-top:10px}
+ .lf-compare table{margin-top:28px;font-size:15px;line-height:1.6}
+ .lf-compare tr{display:grid;grid-template-columns:1fr 1fr}
+ .lf-compare thead th:first-child{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+ .lf-compare tbody th{grid-column:1/-1}
+ .lf-compare th,.lf-compare td{padding:10px}
+ .lf-compare td{padding-block:15px}
+}
+@media(min-width:1025px){
+ .unified-category .lf-compare.uc-wrap,.unified-category .lf-principle .uc-wrap{width:min(1480px,calc(100% - 224px))}
+}
